@@ -45,6 +45,11 @@
       "dest": "/brain.html"
     },
     {
+      "src": "/marketing-brain",
+      "status": 307,
+      "headers": { "Location": "https://intelligent-growth.beehiiv.com/products/marketing-brain?utm_source=intelligentgrowth.app&utm_medium=website&utm_content=short_link" }
+    },
+    {
       "src": "/preview-deck",
       "dest": "/preview-deck.html"
     },
