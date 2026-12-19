@@ -23,27 +23,26 @@
     <meta property="og:url" content="https://intelligentgrowth.app/blog">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
     <style>
         *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
         :root {
-            --black: #1F1511;
-            --ink: #1F1511;
-            --cream: #FFFFFF;
-            --cream-soft: #F4F4F2;
-            --white: #FFFFFF;
-            --gray-mid: #5C4F47;
-            --gray-light: #8B7E73;
-            --accent: #2563EB;
-            --accent-soft: #DBEAFE;
-            --accent-deep: #1E3A8A;
-            --warm-shadow: 0 12px 32px rgba(31,21,17,0.10), 0 2px 8px rgba(31,21,17,0.06);
+            --black: var(--ig-ink);
+            --ink: var(--ig-ink);
+            --canvas: var(--ig-white);
+            --canvas-soft: var(--ig-paper);
+            --white: var(--ig-white);
+            --gray-mid: var(--ig-muted);
+            --gray-light: var(--ig-muted);
+            --accent: var(--ig-link);
+            --accent-soft: var(--ig-butter);
+            --accent-deep: var(--ig-link);
+            --warm-shadow: 0 12px 32px rgba(14,34,82,0.10), 0 2px 8px rgba(14,34,82,0.06);
             --ease-smooth: cubic-bezier(0.16, 1, 0.3, 1);
         }
         html { scroll-behavior: smooth; }
         body {
             font-family: 'Inter', sans-serif; color: var(--ink); line-height: 1.5; letter-spacing: -0.01em;
-            background: var(--cream);
+            background: var(--canvas);
             -webkit-font-smoothing: antialiased; min-height: 100vh;
         }
         ::selection { background: var(--accent); color: var(--white); }
@@ -53,7 +52,7 @@
             display: flex; justify-content: space-between; align-items: center;
             background: rgba(255,255,255,0.88); backdrop-filter: blur(10px);
             -webkit-backdrop-filter: blur(10px);
-            border-bottom: 1px solid rgba(31,21,17,0.06);
+            border-bottom: 1px solid rgba(14,34,82,0.06);
         }
         .nav-logo img { height: 30px; width: auto; display: block; }
         .nav-back {
@@ -85,10 +84,10 @@
         .post-card {
             display: block; text-decoration: none; color: inherit; border: 1px solid var(--ink);
             border-radius: 18px; padding: 32px; background: var(--white);
-            box-shadow: 6px 6px 0 rgba(31,21,17,0.14);
+            box-shadow: 6px 6px 0 rgba(14,34,82,0.14);
             transition: transform 0.4s var(--ease-smooth), box-shadow 0.4s var(--ease-smooth);
         }
-        .post-card:hover { transform: translate(-2px,-2px); box-shadow: 9px 9px 0 rgba(31,21,17,0.16); }
+        .post-card:hover { transform: translate(-2px,-2px); box-shadow: 9px 9px 0 rgba(14,34,82,0.16); }
         .post-meta {
             font-family: monospace; font-size: 12px; text-transform: uppercase; letter-spacing: 0.1em;
             color: var(--accent); margin-bottom: 14px;
@@ -119,7 +118,7 @@
         .sub-form { display: flex; gap: 12px; max-width: 440px; margin: 0 auto; }
         @media (max-width: 520px) { .sub-form { flex-direction: column; } }
         .sub-form input {
-            flex: 1; padding: 14px 16px; border: 1px solid rgba(31,21,17,0.18); border-radius: 12px;
+            flex: 1; padding: 14px 16px; border: 1px solid rgba(14,34,82,0.18); border-radius: 12px;
             font-size: 15px; font-family: inherit; outline: none; background: var(--white); color: var(--ink);
         }
         .sub-form input::placeholder { color: var(--gray-light); }
@@ -134,7 +133,7 @@
 
         footer {
             max-width: 760px; margin: 48px auto 0; padding: 32px 24px 48px;
-            border-top: 1px solid rgba(31,21,17,0.10); display: flex; justify-content: space-between;
+            border-top: 1px solid rgba(14,34,82,0.10); display: flex; justify-content: space-between;
             font-family: monospace; font-size: 12px; text-transform: uppercase; letter-spacing: 0.1em;
             color: var(--gray-light); flex-wrap: wrap; gap: 12px;
         }
@@ -145,8 +144,9 @@
     </style>
     <script type="module" src="/js/analytics.js"></script>
     <script src="/js/signup-security.js"></script>
+  <link rel="stylesheet" href="/css/ig-brand-tokens.css">
 </head>
-<body>
+<body data-page="blog">
     <nav>
         <a href="/" class="nav-logo"><img src="/images/ig-logo/ig-logo-full.png" alt="Intelligent Growth" style="height:46px;width:auto;display:block;"></a>
         <div class="nav-links">
@@ -163,10 +163,12 @@
     </nav>
 
     <div class="wrap">
+        <header class="journal-head">
         <div class="kicker">Blog</div>
         <h1>Writing</h1>
         <p class="intro">On AI-native marketing, building systems that compound, and turning your work into assets instead of hours.</p>
 
+        </header>
         <div class="posts">
             <a class="post-card" href="/blog/how-to-write-positioning-with-ai">
                 <div class="post-meta">Guide &middot; 10 min read</div>

@@ -12,19 +12,19 @@ function sectionBetween(start, end) {
   return page.slice(startIndex, endIndex);
 }
 
-test('the OS pricing card offers a seven-day trial with clear conversion terms', () => {
+test('the OS pricing card offers a fourteen-day trial with clear conversion terms', () => {
   const memberCard = sectionBetween(
     '<article class="price-card price-card--member">',
     '</article>',
   );
 
-  assert.match(memberCard, /7-day free trial/i);
+  assert.match(memberCard, /Free for 14 days, card required/i);
   assert.match(memberCard, /every paid skill/i);
-  assert.match(memberCard, /becomes A\$35 a month unless you cancel/i);
+  assert.match(memberCard, /then A\$35 a month unless you cancel/i);
   assert.match(memberCard, /A\$340 a year/i);
   assert.match(memberCard, /data-ig-event="mcp_trial_clicked"/);
   assert.match(memberCard, /data-ig-billing-interval="monthly"/);
-  assert.match(memberCard, />Start 7-day free trial<\/a>/);
+  assert.match(memberCard, />Start the 14-day free trial<\/a>/);
 });
 
 test('the free plan remains separate from the paid OS trial', () => {
@@ -33,17 +33,16 @@ test('the free plan remains separate from the paid OS trial', () => {
     '<article class="price-card price-card--member">',
   );
 
-  assert.doesNotMatch(freeCard, /7-day free trial/i);
+  assert.doesNotMatch(freeCard, /free trial|mcp_trial_clicked/i);
   assert.match(freeCard, /Free positioning diagnosis/);
   assert.match(freeCard, /Free competitive gap/);
 });
 
 test('the FAQ explains card, conversion, access and cancellation', () => {
-  assert.match(page, /<summary>How does the 7-day free trial work\?<\/summary>/);
-  assert.match(page, /Intelligent Growth OS is the membership for the complete Connector/i);
-  assert.match(page, /use all 53 skills for seven days/i);
-  assert.match(page, /payment card/i);
-  assert.match(page, /converts to A\$35 a month/i);
-  assert.match(page, /annual option remains A\$340/i);
-  assert.match(page, /cancel before the trial ends/i);
+  const trial = sectionBetween('<summary>How does the 14-day free trial work?</summary>', '</details>');
+  assert.match(trial, /all 60\+ skills for fourteen days/i);
+  assert.match(trial, /A card is required/i);
+  assert.match(trial, /converts to A\$35 a month/i);
+  assert.match(trial, /annual option is A\$340 a year and does not use the trial/i);
+  assert.match(trial, /cancel before the trial ends/i);
 });

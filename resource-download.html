@@ -18,7 +18,6 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.0.0/css/all.min.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <script>
         document.addEventListener('DOMContentLoaded', function () {
             // Track form submissions to Beehiiv
@@ -45,35 +44,35 @@
     
     <style>
         :root {
-            --primary: #1E3A8A;
-            --secondary: #0EA5E9;
-            --accent: #06B6D4;
-            --dark: #0F172A;
-            --light: #F8FAFC;
+            --primary: var(--ig-link);
+            --secondary: var(--ig-link);
+            --accent: var(--ig-link);
+            --dark: var(--ig-body);
+            --light: var(--ig-paper);
         }
         
         body {
-            font-family: 'Poppins', sans-serif;
-            color: #0F172A;
+            font-family: 'Inter', sans-serif;
+            color: #1C2438;
             scroll-behavior: smooth;
         }
         
         .hero-gradient {
-            background: linear-gradient(135deg, #1E3A8A 0%, #0EA5E9 100%);
+            background: var(--ig-ink);
         }
         
         .accent-gradient {
-            background: linear-gradient(135deg, #0EA5E9 0%, #06B6D4 100%);
+            background: var(--ig-ink);
         }
         
         .btn-primary {
-            background: linear-gradient(135deg, #0EA5E9 0%, #06B6D4 100%);
+            background: var(--ig-ink);
             transition: all 0.3s ease;
         }
         
         .btn-primary:hover {
             transform: translateY(-2px);
-            box-shadow: 0 10px 20px rgba(6, 182, 212, 0.2);
+            box-shadow: 0 10px 20px rgba(30,64,175, 0.2);
         }
         
         .resource-mockup {
@@ -86,21 +85,22 @@
         }
     </style>
     <script type="module" src="/js/analytics.js"></script>
+  <link rel="stylesheet" href="/css/ig-brand-tokens.css">
 </head>
-<body class="bg-white">
+<body data-page="resource-download" class="bg-white">
     <!-- Header/Navigation -->
     <header class="py-4 px-4 md:px-8 lg:px-16 fixed w-full z-50 bg-white shadow-sm">
         <div class="container mx-auto">
             <div class="flex justify-between items-center">
                 <div class="flex items-center">
                     <a href="index.html">
-                        <img src="./images/intelligent-marketer-logo.png" alt="Intelligent Marketer Logo" class="h-12">
+                        <img src="/images/ig-logo/ig-nav-lockup.png" alt="Intelligent Growth" class="h-12">
                     </a>
                 </div>
                 <nav class="hidden md:flex space-x-8">
-                    <a href="index.html#solutions" class="nav-link font-medium text-gray-800 hover:text-blue-500">Solutions</a>
-                    <a href="index.html#approach" class="nav-link font-medium text-gray-800 hover:text-blue-500">Our Approach</a>
-                    <a href="index.html#contact" class="nav-link font-medium text-gray-800 hover:text-blue-500">Contact</a>
+                    <a href="index.html#solutions" class="nav-link font-medium text-gray-800 ig-link">Solutions</a>
+                    <a href="index.html#approach" class="nav-link font-medium text-gray-800 ig-link">Our Approach</a>
+                    <a href="index.html#contact" class="nav-link font-medium text-gray-800 ig-link">Contact</a>
                 </nav>
                 <a href="index.html#contact" class="btn-primary hidden md:block px-6 py-2 rounded-full text-white font-bold shadow-lg">Get Started</a>
             </div>
@@ -114,7 +114,7 @@
                 <!-- Left Side - Content -->
                 <div class="lg:w-1/2">
                     <div class="mb-6">
-                        <span class="inline-block bg-blue-100 text-blue-800 px-4 py-2 rounded-full text-sm font-medium mb-4">
+                        <span class="inline-block ig-callout ig-link px-4 py-2 rounded-full text-sm font-medium mb-4">
                             Free Strategy Template
                         </span>
                         <h1 class="text-4xl md:text-5xl font-black mb-6 leading-tight text-gray-900">
@@ -173,7 +173,7 @@
                         <!-- Resource Mockup -->
                         <div class="resource-mockup bg-white rounded-lg shadow-2xl p-8 max-w-md">
                             <div class="text-center mb-6">
-                                <div class="w-16 h-16 bg-gradient-to-br from-blue-500 to-blue-600 rounded-full mx-auto mb-4 flex items-center justify-center">
+                                <div class="w-16 h-16 ig-step rounded-full mx-auto mb-4 flex items-center justify-center">
                                     <i class="fas fa-rocket text-white text-2xl"></i>
                                 </div>
                                 <h3 class="text-xl font-bold text-gray-900 mb-2">AI-Native GTM Strategy</h3>
@@ -185,28 +185,28 @@
                                 <div class="bg-gray-50 rounded-lg p-3">
                                     <div class="text-sm font-medium text-gray-700 mb-2">1. Market Analysis & Positioning</div>
                                     <div class="w-full bg-gray-200 rounded-full h-2">
-                                        <div class="bg-blue-500 h-2 rounded-full w-3/4"></div>
+                                        <div class="ig-step h-2 rounded-full w-3/4"></div>
                                     </div>
                                 </div>
                                 
                                 <div class="bg-gray-50 rounded-lg p-3">
                                     <div class="text-sm font-medium text-gray-700 mb-2">2. Messaging Framework</div>
                                     <div class="w-full bg-gray-200 rounded-full h-2">
-                                        <div class="bg-blue-500 h-2 rounded-full w-5/6"></div>
+                                        <div class="ig-step h-2 rounded-full w-5/6"></div>
                                     </div>
                                 </div>
                                 
                                 <div class="bg-gray-50 rounded-lg p-3">
                                     <div class="text-sm font-medium text-gray-700 mb-2">3. Launch Strategy</div>
                                     <div class="w-full bg-gray-200 rounded-full h-2">
-                                        <div class="bg-blue-500 h-2 rounded-full w-2/3"></div>
+                                        <div class="ig-step h-2 rounded-full w-2/3"></div>
                                     </div>
                                 </div>
                                 
                                 <div class="bg-gray-50 rounded-lg p-3">
                                     <div class="text-sm font-medium text-gray-700 mb-2">4. AI Automation Points</div>
                                     <div class="w-full bg-gray-200 rounded-full h-2">
-                                        <div class="bg-blue-500 h-2 rounded-full w-4/5"></div>
+                                        <div class="ig-step h-2 rounded-full w-4/5"></div>
                                     </div>
                                 </div>
                             </div>
@@ -221,7 +221,7 @@
                             FREE
                         </div>
                         
-                        <div class="absolute -bottom-4 -left-4 bg-blue-500 text-white text-xs font-medium px-3 py-2 rounded-lg shadow-lg">
+                        <div class="absolute -bottom-4 -left-4 ig-step text-white text-xs font-medium px-3 py-2 rounded-lg shadow-lg">
                             <i class="fas fa-download mr-1"></i>
                             Instant Download
                         </div>
@@ -255,7 +255,7 @@
     <!-- Footer -->
     <footer class="py-12 px-4 md:px-8 lg:px-16 bg-gray-900 text-white">
         <div class="container mx-auto text-center">
-            <img src="./images/intelligent-marketer-logo.png" alt="Intelligent Marketer Logo" class="h-12 mx-auto mb-6">
+            <img src="/images/ig-logo/ig-nav-lockup.png" alt="Intelligent Growth" class="h-12 mx-auto mb-6">
             <p class="text-gray-300 mb-6">Clearer Messaging, Faster GTM with AI Automation for Startups.</p>
             <div class="flex justify-center space-x-6">
                 <a href="https://www.linkedin.com/in/willmulholland/" target="_blank" class="text-gray-300 hover:text-white text-xl">

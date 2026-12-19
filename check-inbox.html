@@ -18,7 +18,6 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.0.0/css/all.min.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <script>
         document.addEventListener('DOMContentLoaded', function () {
             // Track clicks on email provider buttons
@@ -40,40 +39,40 @@
     
     <style>
         :root {
-            --primary: #1E3A8A;
-            --secondary: #0EA5E9;
-            --accent: #06B6D4;
-            --dark: #0F172A;
-            --light: #F8FAFC;
+            --primary: var(--ig-link);
+            --secondary: var(--ig-link);
+            --accent: var(--ig-link);
+            --dark: var(--ig-body);
+            --light: var(--ig-paper);
         }
         
         body {
-            font-family: 'Poppins', sans-serif;
-            color: #0F172A;
+            font-family: 'Inter', sans-serif;
+            color: #1C2438;
             scroll-behavior: smooth;
         }
         
         .hero-gradient {
-            background: linear-gradient(135deg, #1E3A8A 0%, #0EA5E9 100%);
+            background: var(--ig-ink);
         }
         
         .btn-primary {
-            background: linear-gradient(135deg, #0EA5E9 0%, #06B6D4 100%);
+            background: var(--ig-ink);
             transition: all 0.3s ease;
         }
         
         .btn-primary:hover {
             transform: translateY(-2px);
-            box-shadow: 0 10px 20px rgba(6, 182, 212, 0.2);
+            box-shadow: 0 10px 20px rgba(30,64,175, 0.2);
         }
         
         .btn-secondary {
-            border: 2px solid #0EA5E9;
+            border: 2px solid #1E40AF;
             transition: all 0.3s ease;
         }
         
         .btn-secondary:hover {
-            background-color: rgba(14, 165, 233, 0.1);
+            background-color: rgba(30,64,175, 0.1);
             transform: translateY(-2px);
         }
         
@@ -96,21 +95,22 @@
         }
     </style>
     <script type="module" src="/js/analytics.js"></script>
+  <link rel="stylesheet" href="/css/ig-brand-tokens.css">
 </head>
-<body class="bg-gray-50">
+<body data-page="check-inbox" class="bg-gray-50">
     <!-- Header/Navigation -->
     <header class="py-4 px-4 md:px-8 lg:px-16 fixed w-full z-50 bg-white shadow-sm">
         <div class="container mx-auto">
             <div class="flex justify-between items-center">
                 <div class="flex items-center">
                     <a href="index.html">
-                        <img src="./images/intelligent-marketer-logo.png" alt="Intelligent Marketer Logo" class="h-12">
+                        <img src="/images/ig-logo/ig-nav-lockup.png" alt="Intelligent Growth" class="h-12">
                     </a>
                 </div>
                 <nav class="hidden md:flex space-x-8">
-                    <a href="index.html#solutions" class="nav-link font-medium text-gray-800 hover:text-blue-500">Solutions</a>
-                    <a href="index.html#approach" class="nav-link font-medium text-gray-800 hover:text-blue-500">Our Approach</a>
-                    <a href="index.html#contact" class="nav-link font-medium text-gray-800 hover:text-blue-500">Contact</a>
+                    <a href="index.html#solutions" class="nav-link font-medium text-gray-800 ig-link">Solutions</a>
+                    <a href="index.html#approach" class="nav-link font-medium text-gray-800 ig-link">Our Approach</a>
+                    <a href="index.html#contact" class="nav-link font-medium text-gray-800 ig-link">Contact</a>
                 </nav>
                 <a href="index.html#contact" class="btn-primary hidden md:block px-6 py-2 rounded-full text-white font-bold shadow-lg">Get Started</a>
             </div>
@@ -133,7 +133,7 @@
             </h1>
             
             <p class="text-xl text-gray-600 mb-8 max-w-2xl mx-auto leading-relaxed">
-                I've sent a confirmation link to <span class="font-semibold text-blue-600" id="user-email">[your email]</span>. 
+                I've sent a confirmation link to <span class="font-semibold ig-link" id="user-email">[your email]</span>.
                 Click the link in that email to get immediate access to the AI-Native GTM Strategy Template.
             </p>
             
@@ -150,14 +150,14 @@
                     </a>
                     <a href="https://outlook.live.com/mail/0/search/query/from%3Awill%40intelligentmarketer.xyz" 
                        target="_blank" 
-                       class="email-provider-btn btn-secondary px-6 py-3 rounded-lg text-blue-500 font-bold flex items-center"
+                       class="email-provider-btn btn-secondary px-6 py-3 rounded-lg ig-link font-bold flex items-center"
                        data-provider="outlook">
                         <i class="fab fa-microsoft mr-2"></i>
                         Open Outlook
                     </a>
                     <a href="https://mail.yahoo.com/" 
                        target="_blank" 
-                       class="email-provider-btn btn-secondary px-6 py-3 rounded-lg text-blue-500 font-bold flex items-center"
+                       class="email-provider-btn btn-secondary px-6 py-3 rounded-lg ig-link font-bold flex items-center"
                        data-provider="yahoo">
                         <i class="fab fa-yahoo mr-2"></i>
                         Open Yahoo
@@ -168,7 +168,7 @@
             <!-- Post-signup survey (McGarry pattern: capture role, goal, problem while intent is hot) -->
             <div class="bg-white rounded-xl shadow-lg p-8 max-w-2xl mx-auto mb-12">
                 <h3 class="text-xl font-bold mb-3 text-gray-900">
-                    <i class="fas fa-comment-dots text-blue-500 mr-2"></i>
+                    <i class="fas fa-comment-dots ig-link mr-2"></i>
                     While you're here: 60 seconds to shape what I send you
                 </h3>
                 <p class="text-gray-600 mb-6">Three taps and one box. Tell me who you are and the marketing job you redo the most, and the course bends toward it.</p>
@@ -183,28 +183,28 @@
             <!-- Help Section -->
             <div class="bg-white rounded-xl shadow-lg p-8 max-w-2xl mx-auto">
                 <h3 class="text-xl font-bold mb-4 text-gray-900">
-                    <i class="fas fa-question-circle text-blue-500 mr-2"></i>
+                    <i class="fas fa-question-circle ig-link mr-2"></i>
                     Don't see the email?
                 </h3>
                 <div class="text-left space-y-4 text-gray-600">
                     <div class="flex items-start">
-                        <i class="fas fa-clock text-blue-500 mt-1 mr-3"></i>
+                        <i class="fas fa-clock ig-link mt-1 mr-3"></i>
                         <span><strong>Wait a few minutes</strong> - Sometimes emails take a moment to arrive</span>
                     </div>
                     <div class="flex items-start">
-                        <i class="fas fa-folder text-blue-500 mt-1 mr-3"></i>
+                        <i class="fas fa-folder ig-link mt-1 mr-3"></i>
                         <span><strong>Check your spam folder</strong> - Look for an email from will@intelligentgrowth.app</span>
                     </div>
                     <div class="flex items-start">
-                        <i class="fas fa-plus text-blue-500 mt-1 mr-3"></i>
+                        <i class="fas fa-plus ig-link mt-1 mr-3"></i>
                         <span><strong>Add to contacts</strong> - Add will@intelligentgrowth.app to ensure future emails reach your inbox</span>
                     </div>
                 </div>
                 
-                <div class="mt-6 p-4 bg-blue-50 rounded-lg">
+                <div class="mt-6 p-4 ig-callout rounded-lg">
                     <p class="text-sm text-gray-700">
                         <strong>Still having trouble?</strong> 
-                        <a href="mailto:will@intelligentgrowth.app?subject=Email%20Confirmation%20Issue" class="text-blue-600 hover:underline">
+                        <a href="mailto:will@intelligentgrowth.app?subject=Email%20Confirmation%20Issue" class="ig-link hover:underline">
                             Email me directly
                         </a> and I'll send your resource right away.
                     </p>
@@ -216,21 +216,21 @@
                 <h3 class="text-2xl font-bold mb-6 text-gray-900">What happens next?</h3>
                 <div class="grid md:grid-cols-3 gap-6">
                     <div class="text-center">
-                        <div class="w-12 h-12 bg-blue-500 rounded-full mx-auto mb-4 flex items-center justify-center">
+                        <div class="w-12 h-12 ig-step rounded-full mx-auto mb-4 flex items-center justify-center">
                             <span class="text-white font-bold">1</span>
                         </div>
                         <h4 class="font-bold mb-2">Confirm Your Email</h4>
                         <p class="text-gray-600 text-sm">Click the confirmation link in your inbox</p>
                     </div>
                     <div class="text-center">
-                        <div class="w-12 h-12 bg-blue-500 rounded-full mx-auto mb-4 flex items-center justify-center">
+                        <div class="w-12 h-12 ig-step rounded-full mx-auto mb-4 flex items-center justify-center">
                             <span class="text-white font-bold">2</span>
                         </div>
                         <h4 class="font-bold mb-2">Get Your Template</h4>
                         <p class="text-gray-600 text-sm">Instant access to the complete GTM strategy framework</p>
                     </div>
                     <div class="text-center">
-                        <div class="w-12 h-12 bg-blue-500 rounded-full mx-auto mb-4 flex items-center justify-center">
+                        <div class="w-12 h-12 ig-step rounded-full mx-auto mb-4 flex items-center justify-center">
                             <span class="text-white font-bold">3</span>
                         </div>
                         <h4 class="font-bold mb-2">Join Our Community</h4>
@@ -244,7 +244,7 @@
     <!-- Footer -->
     <footer class="py-12 px-4 md:px-8 lg:px-16 bg-gray-900 text-white">
         <div class="container mx-auto text-center">
-            <img src="./images/intelligent-marketer-logo.png" alt="Intelligent Marketer Logo" class="h-12 mx-auto mb-6">
+            <img src="/images/ig-logo/ig-nav-lockup.png" alt="Intelligent Growth" class="h-12 mx-auto mb-6">
             <p class="text-gray-300 mb-6">Clearer Messaging, Faster GTM with AI Automation for Startups.</p>
             <div class="flex justify-center space-x-6">
                 <a href="https://www.linkedin.com/in/willmulholland/" target="_blank" class="text-gray-300 hover:text-white text-xl">

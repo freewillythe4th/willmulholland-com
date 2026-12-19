@@ -16,7 +16,6 @@
     <title>Build a Claude Writing Assistant | Intelligent Growth Podcast</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
 <script>
         document.addEventListener('DOMContentLoaded', function () {
             var downloadForm = document.querySelector('form[action*="beehiiv.com"]');
@@ -39,19 +38,19 @@
         *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
 
         :root {
-            --ink: #1F1511;
-            --black: #1F1511;
-            --white: #FFFFFF;
-            --cream: #FFFFFF;
-            --cream-soft: #F4F4F2;
-            --gray-dark: #1F1511;
-            --gray-mid: #5C4F47;
-            --gray-light: #8B7E73;
-            --accent: #2563EB;
-            --accent-soft: #DBEAFE;
-            --accent-deep: #1E3A8A;
-            --warm-shadow: 0 12px 32px rgba(31,21,17,0.10), 0 2px 8px rgba(31,21,17,0.06);
-            --offset-shadow: 6px 6px 0 rgba(31,21,17,0.14);
+            --ink: var(--ig-ink);
+            --black: var(--ig-ink);
+            --white: var(--ig-white);
+            --canvas: var(--ig-white);
+            --canvas-soft: var(--ig-paper);
+            --gray-dark: var(--ig-ink);
+            --gray-mid: var(--ig-muted);
+            --gray-light: var(--ig-muted);
+            --accent: var(--ig-link);
+            --accent-soft: var(--ig-butter);
+            --accent-deep: var(--ig-link);
+            --warm-shadow: 0 12px 32px rgba(14,34,82,0.10), 0 2px 8px rgba(14,34,82,0.06);
+            --offset-shadow: 6px 6px 0 rgba(14,34,82,0.14);
             --ease-smooth: cubic-bezier(0.16, 1, 0.3, 1);
         }
 
@@ -59,7 +58,7 @@
 
         body {
             font-family: 'Inter', sans-serif;
-            background: var(--cream);
+            background: var(--canvas);
             color: var(--ink);
             overflow-x: hidden;
             line-height: 1.55;
@@ -80,7 +79,7 @@
             display: flex; justify-content: space-between; align-items: center;
             background: rgba(255,255,255,0.85);
             backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
-            border-bottom: 1px solid rgba(31,21,17,0.06);
+            border-bottom: 1px solid rgba(14,34,82,0.06);
         }
         .nav-logo { display: flex; align-items: center; text-decoration: none; }
         .nav-logo img { height: 30px; width: auto; display: block; }
@@ -123,7 +122,7 @@
         .episode-meta {
             display: flex; flex-wrap: wrap; gap: 24px; font-family: monospace; font-size: 12px;
             text-transform: uppercase; letter-spacing: 0.08em; color: var(--gray-light);
-            padding-bottom: 32px; border-bottom: 1px solid rgba(31,21,17,0.12);
+            padding-bottom: 32px; border-bottom: 1px solid rgba(14,34,82,0.12);
         }
 
         /* Cards */
@@ -145,7 +144,7 @@
         .listen-row { display: flex; flex-wrap: wrap; gap: 14px; }
         .listen-link {
             display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px;
-            border: 1px solid rgba(31,21,17,0.16); border-radius: 999px; font-size: 14px; font-weight: 600;
+            border: 1px solid rgba(14,34,82,0.16); border-radius: 999px; font-size: 14px; font-weight: 600;
             color: var(--ink); text-decoration: none; transition: all 0.3s var(--ease-smooth);
         }
         .listen-link:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); }
@@ -154,13 +153,13 @@
         .learn-list { list-style: none; }
         .learn-list li {
             position: relative; padding: 12px 0 12px 30px; font-size: 16px; color: var(--gray-mid);
-            line-height: 1.6; border-bottom: 1px solid rgba(31,21,17,0.08);
+            line-height: 1.6; border-bottom: 1px solid rgba(14,34,82,0.08);
         }
         .learn-list li:last-child { border-bottom: none; }
         .learn-list li::before { content: '\2713'; position: absolute; left: 0; top: 12px; color: var(--accent); font-weight: 700; }
 
         /* About guest */
-        .about-card { background: var(--cream-soft); border: 1px solid rgba(31,21,17,0.12); border-radius: 18px; padding: 32px; margin-top: 32px; }
+        .about-card { background: var(--canvas-soft); border: 1px solid rgba(14,34,82,0.12); border-radius: 18px; padding: 32px; margin-top: 32px; }
         .about-card h2 { font-size: clamp(24px, 3vw, 32px); margin-bottom: 16px; }
         .about-card p { font-size: 16px; color: var(--gray-mid); line-height: 1.7; margin-bottom: 14px; }
         .about-link { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; color: var(--accent); text-decoration: none; }
@@ -174,7 +173,7 @@
         .lead-magnet-head { text-align: center; margin-bottom: 24px; }
         .lead-magnet .badge {
             display: inline-block; font-family: monospace; font-size: 11px; text-transform: uppercase;
-            letter-spacing: 0.1em; color: var(--cream); background: var(--accent); padding: 6px 14px;
+            letter-spacing: 0.1em; color: var(--canvas); background: var(--accent); padding: 6px 14px;
             border-radius: 999px; margin-bottom: 18px; font-weight: 600;
         }
         .lead-magnet h3 { font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; font-size: 30px; line-height: 1.1; margin-bottom: 10px; }
@@ -242,8 +241,9 @@
         }
     </style>
     <script type="module" src="/js/analytics.js"></script>
+  <link rel="stylesheet" href="/css/ig-brand-tokens.css">
 </head>
-<body>
+<body data-page="podcast-charlotte-norman">
     <!-- Navigation -->
     <nav>
         <a href="/" class="nav-logo"><img src="/images/ig-logo/ig-logo-full.png" alt="Intelligent Growth" style="height:46px;width:auto;display:block;"></a>

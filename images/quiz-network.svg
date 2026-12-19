@@ -1,14 +1,14 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="440" height="400" viewBox="0 0 440 400" fill="none">
-  <g stroke="#5C4F47" stroke-width="1" opacity=".5">
+  <g stroke="#AFC0E6" stroke-width="1" opacity=".7">
     <circle cx="220" cy="200" r="182" stroke-dasharray="2 6"/>
     <circle cx="220" cy="200" r="149"/>
     <path d="M220 5v390M8 200h424" stroke-dasharray="3 8"/>
     <path d="M42 48h16m-8-8v16m332 296h16m-8-8v16M42 352h16m-8-8v16M382 48h16m-8-8v16"/>
   </g>
-  <g id="half" stroke="#1F1511" stroke-width="1.7" stroke-linejoin="round">
-    <path d="M214 83Q186 41 149 73Q117 69 107 105Q71 116 77 153Q41 182 64 217Q47 258 91 276Q87 308 137 311Q180 357 214 317Z" fill="#EBE5D8"/>
+  <g id="half" stroke="#D6DEF2" stroke-width="1.7" stroke-linejoin="round">
+    <path d="M214 83Q186 41 149 73Q117 69 107 105Q71 116 77 153Q41 182 64 217Q47 258 91 276Q87 308 137 311Q180 357 214 317Z" fill="#0E2252"/>
     <path d="M214 83L149 73 107 105 77 153 64 217 91 276 137 311 214 317 163 267 91 276 111 222 64 217 137 168 77 153 107 105 137 168 149 73 184 127 214 83M214 167L184 127 107 105M137 311L111 222 163 267 214 239 175 202 111 222 137 168 175 202 184 127 137 168M175 202L163 267 137 311M214 167L137 168M214 317L214 239" stroke-width="1.15" opacity=".7"/>
-    <g fill="#F2EDE3">
+    <g fill="#1E40AF">
       <circle cx="149" cy="73" r="5"/><circle cx="107" cy="105" r="4"/>
       <circle cx="77" cy="153" r="5"/><circle cx="64" cy="217" r="4"/>
       <circle cx="91" cy="276" r="5"/><circle cx="137" cy="311" r="4"/>
@@ -16,13 +16,13 @@
       <circle cx="111" cy="222" r="6"/><circle cx="163" cy="267" r="7"/>
       <circle cx="175" cy="202" r="5"/>
     </g>
-    <circle cx="137" cy="168" r="3" fill="#1F1511"/>
+    <circle cx="137" cy="168" r="3" fill="#FDE047"/>
   </g>
   <use href="#half" transform="translate(440 0) scale(-1 1)"/>
-  <path d="M111 222L175 202 220 175 265 202 277 267" stroke="#2563EB" stroke-width="3"/>
-  <g fill="#2563EB">
+  <path d="M111 222L175 202 220 175 265 202 277 267" stroke="#FDE047" stroke-width="3"/>
+  <g fill="#FDE047">
     <circle cx="111" cy="222" r="7"/><circle cx="175" cy="202" r="6"/>
-    <circle cx="220" cy="175" r="14" stroke="#DBEAFE" stroke-width="5"/>
+    <circle cx="220" cy="175" r="14" stroke="#1E40AF" stroke-width="5"/>
     <circle cx="265" cy="202" r="6"/><circle cx="277" cy="267" r="8"/>
   </g>
 </svg>

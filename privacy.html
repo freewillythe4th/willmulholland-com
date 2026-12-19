@@ -17,14 +17,13 @@
     <meta name="description" content="Privacy policy for intelligentgrowth.app and connected personal automation apps.">
     <meta name="robots" content="index,follow">
     <link rel="canonical" href="https://intelligentgrowth.app/privacy">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
     <style>
         *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
         :root {
-            --black: #000000;
-            --white: #FFFFFF;
-            --gray-mid: #525252;
-            --accent: #2563EB;
+            --black: var(--ig-ink);
+            --white: var(--ig-white);
+            --gray-mid: var(--ig-muted);
+            --accent: var(--ig-link);
         }
         body {
             font-family: 'Inter', sans-serif;
@@ -80,8 +79,9 @@
         .brand img { display: block; width: auto; height: 62px; }
     </style>
     <script type="module" src="/js/analytics.js"></script>
+  <link rel="stylesheet" href="/css/ig-brand-tokens.css">
 </head>
-<body>
+<body data-page="privacy">
     <div class="container">
         <a class="brand" href="/" aria-label="Intelligent Growth home"><img src="/images/ig-logo/ig-logo-full.png" alt="Intelligent Growth"></a>
         <a href="/" class="back">&larr; Back to intelligentgrowth.app</a>

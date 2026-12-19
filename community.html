@@ -21,23 +21,22 @@
     <meta name="twitter:card" content="summary_large_image">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
     <style>
         *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
 
         :root {
-            --black: #1F1511;
-            --ink: #1F1511;
-            --cream: #FFFFFF;
-            --cream-soft: #F4F4F2;
-            --white: #FFFFFF;
-            --gray-dark: #1F1511;
-            --gray-mid: #5C4F47;
-            --gray-light: #8B7E73;
-            --accent: #2563EB;
-            --accent-soft: #DBEAFE;
-            --accent-deep: #1E3A8A;
-            --warm-shadow: 0 12px 32px rgba(31,21,17,0.10), 0 2px 8px rgba(31,21,17,0.06);
+            --black: var(--ig-ink);
+            --ink: var(--ig-ink);
+            --canvas: var(--ig-white);
+            --canvas-soft: var(--ig-paper);
+            --white: var(--ig-white);
+            --gray-dark: var(--ig-ink);
+            --gray-mid: var(--ig-muted);
+            --gray-light: var(--ig-muted);
+            --accent: var(--ig-link);
+            --accent-soft: var(--ig-butter);
+            --accent-deep: var(--ig-link);
+            --warm-shadow: 0 12px 32px rgba(14,34,82,0.10), 0 2px 8px rgba(14,34,82,0.06);
             --ease-smooth: cubic-bezier(0.16, 1, 0.3, 1);
         }
 
@@ -45,7 +44,7 @@
 
         body {
             font-family: 'Inter', sans-serif;
-            background: var(--cream);
+            background: var(--canvas);
             color: var(--ink);
             overflow-x: hidden;
             line-height: 1.5;
@@ -77,7 +76,7 @@
             background: rgba(255, 255, 255, 0.82);
             backdrop-filter: blur(10px);
             -webkit-backdrop-filter: blur(10px);
-            border-bottom: 1px solid rgba(31, 21, 17, 0.06);
+            border-bottom: 1px solid rgba(14,34,82, 0.06);
             transition: transform 0.4s var(--ease-smooth);
         }
         nav.nav--hidden { transform: translateY(-100%); }
@@ -136,7 +135,7 @@
         .criteria-list { list-style: none; }
         .criteria-list li {
             display: flex; align-items: flex-start; gap: 14px; padding: 16px 0;
-            border-bottom: 1px solid rgba(31,21,17,0.1); font-size: 16px; font-weight: 600; color: var(--ink);
+            border-bottom: 1px solid rgba(14,34,82,0.1); font-size: 16px; font-weight: 600; color: var(--ink);
         }
         .criteria-check {
             flex-shrink: 0; width: 28px; height: 28px; border-radius: 8px; background: var(--accent-soft);
@@ -147,7 +146,7 @@
 
         /* Right: form card */
         .apply-card {
-            background: var(--white); border: 1px solid rgba(31,21,17,0.08); border-radius: 24px;
+            background: var(--white); border: 1px solid rgba(14,34,82,0.08); border-radius: 24px;
             padding: 40px; box-shadow: var(--warm-shadow);
         }
         @media (max-width: 480px) { .apply-card { padding: 28px 22px; } }
@@ -245,8 +244,9 @@
         }
     </style>
     <script type="module" src="/js/analytics.js"></script>
+  <link rel="stylesheet" href="/css/ig-brand-tokens.css">
 </head>
-<body>
+<body data-page="community">
     <!-- Navigation -->
     <nav>
         <a href="/" class="nav-logo"><img src="/images/ig-logo/ig-logo-full.png" alt="Intelligent Growth" style="height:46px;width:auto;display:block;"></a>
@@ -271,7 +271,7 @@
     <!-- Hero -->
     <header class="apply-hero">
         <span class="apply-tag">Community &middot; Free</span>
-        <h1>Join the room.</h1>
+        <h1>Join the <em>room.</em></h1>
         <p>A free room for marketers and founders swapping what's working with AI. The workflows, the stuff that flopped, and the job you need to move this week.</p>
     </header>
 

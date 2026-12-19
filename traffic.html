@@ -21,15 +21,14 @@
     <meta property="og:image" content="https://intelligentgrowth.app/images/og/og-card.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
     <style>
         *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
         :root {
-            --ink: #1F1511; --cream: #FFFFFF; --cream-soft: #F4F4F2; --white: #FFFFFF;
-            --gray-mid: #5C4F47; --gray-light: #8B7E73; --accent: #2563EB; --accent-soft: #DBEAFE; --accent-deep: #1E3A8A;
-            --offset-shadow: 6px 6px 0 rgba(31,21,17,0.14); --ease-smooth: cubic-bezier(0.16, 1, 0.3, 1);
+            --ink: var(--ig-ink); --canvas: var(--ig-white); --canvas-soft: var(--ig-paper); --white: var(--ig-white);
+            --gray-mid: var(--ig-muted); --gray-light: var(--ig-muted); --accent: var(--ig-link); --accent-soft: var(--ig-butter); --accent-deep: var(--ig-link);
+            --offset-shadow: 6px 6px 0 rgba(14,34,82,0.14); --ease-smooth: cubic-bezier(0.16, 1, 0.3, 1);
         }
-        body { font-family: 'Inter', sans-serif; background: var(--cream); color: var(--ink); line-height: 1.55; letter-spacing: -0.01em; min-height: 100vh; padding: 96px 22px 40px; }
+        body { font-family: 'Inter', sans-serif; background: var(--canvas); color: var(--ink); line-height: 1.55; letter-spacing: -0.01em; min-height: 100vh; padding: 96px 22px 40px; }
         ::selection { background: var(--accent); color: var(--white); }
         h1, .hl { font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; letter-spacing: 0; }
 
@@ -54,18 +53,18 @@
         .fine { font-size: 13px; color: var(--gray-light); margin-top: 12px; line-height: 1.5; }
         .err { color: #dc2626; font-size: 14px; margin-top: 10px; display: none; }
 
-        .body { margin-top: 44px; border-top: 1px solid rgba(31,21,17,0.1); padding-top: 36px; }
+        .body { margin-top: 44px; border-top: 1px solid rgba(14,34,82,0.1); padding-top: 36px; }
         .body > p { font-size: 17px; color: var(--gray-mid); margin-bottom: 22px; }
         .lead-in { font-weight: 700; color: var(--ink); font-size: 17px; margin-bottom: 8px; }
         .benefits { list-style: none; }
-        .benefits li { padding: 14px 0; border-bottom: 1px solid rgba(31,21,17,0.1); }
+        .benefits li { padding: 14px 0; border-bottom: 1px solid rgba(14,34,82,0.1); }
         .benefits li strong { display: block; font-size: 17px; margin-bottom: 3px; }
         .benefits li span { font-size: 15px; color: var(--gray-mid); }
-        .warn { margin-top: 26px; background: var(--cream-soft); border-radius: 14px; padding: 20px 22px; font-size: 15px; color: var(--gray-mid); line-height: 1.6; }
+        .warn { margin-top: 26px; background: var(--canvas-soft); border-radius: 14px; padding: 20px 22px; font-size: 15px; color: var(--gray-mid); line-height: 1.6; }
         .warn strong { color: var(--ink); }
         .sign { margin-top: 16px; font-size: 15px; color: var(--gray-mid); }
 
-        nav { position: fixed; top: 0; left: 0; right: 0; z-index: 1000; padding: 16px 48px; display: flex; justify-content: space-between; align-items: center; background: rgba(255,255,255,0.85); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid rgba(31,21,17,0.06); }
+        nav { position: fixed; top: 0; left: 0; right: 0; z-index: 1000; padding: 16px 48px; display: flex; justify-content: space-between; align-items: center; background: rgba(255,255,255,0.85); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid rgba(14,34,82,0.06); }
         nav .nav-logo { display: flex; align-items: center; text-decoration: none; }
         nav .nav-logo img { height: 30px; width: auto; display: block; }
         nav .nav-links { display: flex; gap: 30px; align-items: center; }
@@ -78,8 +77,9 @@
     </style>
     <script type="module" src="/js/analytics.js"></script>
     <script src="/js/signup-security.js"></script>
+  <link rel="stylesheet" href="/css/ig-brand-tokens.css">
 </head>
-<body>
+<body data-page="traffic">
     <nav>
         <a href="/" class="nav-logo"><img src="/images/ig-logo/ig-logo-full.png" alt="Intelligent Growth" style="height:46px;width:auto;display:block;"></a>
         <div class="nav-links">
@@ -98,12 +98,12 @@
 
         <div class="top">
             <div>
-                <div style="border: 1px solid var(--ink); border-radius: 16px; box-shadow: var(--offset-shadow); background: var(--cream-soft); padding: 28px 26px;">
+                <div style="border: 1px solid var(--ink); border-radius: 16px; box-shadow: var(--offset-shadow); background: var(--canvas-soft); padding: 28px 26px;">
                     <div style="font-family: monospace; font-size: 12px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--accent-deep); font-weight: 700; margin-bottom: 16px;">Inside the guide</div>
                     <div style="display: flex; flex-direction: column; gap: 0;">
-                        <div style="padding: 10px 0; border-bottom: 1px solid rgba(31,21,17,0.12); font-size: 15px; color: var(--gray-mid);"><span style="color: var(--accent); font-weight: 700; margin-right: 8px;">&rarr;</span>Read any site's traffic in seconds</div>
-                        <div style="padding: 10px 0; border-bottom: 1px solid rgba(31,21,17,0.12); font-size: 15px; color: var(--gray-mid);"><span style="color: var(--accent); font-weight: 700; margin-right: 8px;">&rarr;</span>See their top keywords and channels</div>
-                        <div style="padding: 10px 0; border-bottom: 1px solid rgba(31,21,17,0.12); font-size: 15px; color: var(--gray-mid);"><span style="color: var(--accent); font-weight: 700; margin-right: 8px;">&rarr;</span>Compare audiences side by side</div>
+                        <div style="padding: 10px 0; border-bottom: 1px solid rgba(14,34,82,0.12); font-size: 15px; color: var(--gray-mid);"><span style="color: var(--accent); font-weight: 700; margin-right: 8px;">&rarr;</span>Read any site's traffic in seconds</div>
+                        <div style="padding: 10px 0; border-bottom: 1px solid rgba(14,34,82,0.12); font-size: 15px; color: var(--gray-mid);"><span style="color: var(--accent); font-weight: 700; margin-right: 8px;">&rarr;</span>See their top keywords and channels</div>
+                        <div style="padding: 10px 0; border-bottom: 1px solid rgba(14,34,82,0.12); font-size: 15px; color: var(--gray-mid);"><span style="color: var(--accent); font-weight: 700; margin-right: 8px;">&rarr;</span>Compare audiences side by side</div>
                         <div style="padding: 10px 0; font-size: 15px; color: var(--gray-mid);"><span style="color: var(--accent); font-weight: 700; margin-right: 8px;">&rarr;</span>Spot the spikes and what caused them</div>
                     </div>
                 </div>

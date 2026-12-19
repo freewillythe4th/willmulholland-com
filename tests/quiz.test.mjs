@@ -21,7 +21,7 @@ test('all 455 possible count distributions round to 100 and reopen with a valid 
     assert.deepEqual(decodeCard(encodeCard(card)), card);
     const bars = mixRows(percentages, top);
     assert.equal(bars[0].id, top);
-    assert.deepEqual(bars.map(b => b.color), ['#2563EB', '#1E3A8A', '#1F1511', '#5C4F47']);
+    assert.deepEqual(bars.map(b => b.color), ['#0E2252', '#1E40AF', '#5B6680', '#AFC0E6']);
   }
 });
 

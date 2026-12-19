@@ -1,15 +1,13 @@
-@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&display=swap');
-
 :root {
-  --ink: #1f1511;
-  --ink-soft: #5c4f47;
+  --ink: var(--ig-ink);
+  --ink-soft: var(--ig-muted);
   --paper: #fff;
-  --paper-strong: #f4f4f2;
-  --line: rgba(31, 21, 17, 0.12);
-  --blue: #2563eb;
-  --blue-light: #dbeafe;
-  --radius: 22px;
-  --shadow: 7px 7px 0 var(--ink);
+  --paper-strong: var(--ig-paper);
+  --line: var(--ig-rule);
+  --blue: var(--ig-link);
+  --blue-light: var(--ig-butter);
+  --radius: 12px;
+  --shadow: var(--ig-shadow);
   --serif: 'Instrument Serif', Georgia, serif;
   --sans: Inter, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
 }
@@ -59,8 +57,8 @@ button, input, select { font: inherit; }
   justify-content: space-between;
   min-height: 82px;
   padding: 14px clamp(20px, 4vw, 56px);
-  border-bottom: 1px solid rgba(31, 21, 17, 0.14);
-  background: rgba(255, 255, 255, 0.94);
+  border-bottom: 1px solid rgba(14,34,82, 0.14);
+  background: var(--ig-ink);
   backdrop-filter: blur(16px);
 }
 
@@ -180,14 +178,14 @@ h3 { margin-bottom: 14px; font-size: 21px; }
   position: relative;
   overflow: hidden;
   padding: clamp(52px, 5.5vw, 76px) 0 72px;
-  background-color: var(--paper);
-  background-image: radial-gradient(1000px 580px at 88% 6%, rgba(37, 99, 235, 0.1), transparent 62%);
+  background: var(--ig-ink);
+  color: white;
 }
 .hero::before {
   content: '';
   position: absolute;
   inset: 0;
-  background-image: radial-gradient(rgba(31, 21, 17, 0.055) 1px, transparent 1.5px);
+  background-image: radial-gradient(rgba(14,34,82, 0.055) 1px, transparent 1.5px);
   background-size: 28px 28px;
   mask-image: radial-gradient(760px 520px at 82% 28%, rgba(0, 0, 0, 0.72), transparent 72%);
   -webkit-mask-image: radial-gradient(760px 520px at 82% 28%, rgba(0, 0, 0, 0.72), transparent 72%);
@@ -323,7 +321,7 @@ h3 { margin-bottom: 14px; font-size: 21px; }
 .final-cta .lead { margin-left: auto; margin-right: auto; }
 .final-cta .button { margin-top: 20px; color: var(--blue); background: #fff; border-color: #fff; }
 
-.mcp-footer { color: #fff; background: #120c09; }
+.mcp-footer { color: #fff; background: #0E2252; }
 .mcp-footer__inner { width: min(1180px, calc(100% - 40px)); margin: 0 auto; padding: 36px 0; }
 .mcp-footer__legal { display: flex; align-items: center; gap: 22px; color: rgba(255,255,255,0.62); font-size: 13px; }
 .mcp-footer__legal span { margin-right: auto; }
@@ -453,16 +451,42 @@ h3 { margin-bottom: 14px; font-size: 21px; }
 
 /* Real Claude screenshot in the "One real run" section */
 .run-shot { margin: 2rem 0 2.5rem; }
-.run-shot img { display: block; width: 100%; height: auto; border-radius: 14px; border: 1px solid rgba(0,0,0,0.12); box-shadow: 0 18px 50px rgba(20,16,12,0.18); background: #1a1a1a; }
-.run-shot figcaption { margin-top: 0.75rem; font-size: 0.95rem; color: rgba(31,26,23,0.7); max-width: 60ch; }
+.run-shot img { display: block; width: 100%; height: auto; border-radius: 14px; border: 1px solid rgba(0,0,0,0.12); box-shadow: 0 18px 50px rgba(14,34,82,0.18); background: #0E2252; }
+.run-shot figcaption { margin-top: 0.75rem; font-size: 0.95rem; color: rgba(14,34,82,0.7); max-width: 60ch; }
 
 /* Hero headline: "Turn [Claude][ChatGPT] into" then a typed role line.
    The role line reserves two lines so cycling never shifts the page. */
-.role-h1 > span:first-child { display: block; color: var(--ink-soft); }
+.role-h1 > span:first-child { display: block; color: white; }
 .role-h1__logos { display: inline-flex; gap: 0.12em; vertical-align: -0.06em; margin: 0 0.06em; }
 .role-h1__logos img { width: 0.62em; height: 0.62em; padding: 0.07em; border: 1px solid var(--line); border-radius: 0.14em; background: var(--paper-strong); }
-.role-h1__role { display: block; min-height: 1.76em; }
+.role-h1__role { display: block; min-height: 1.76em; font-style: italic; color: var(--ig-yellow); }
 .role-h1__caret { display: inline-block; width: 0.05em; height: 0.78em; margin-left: 0.04em; vertical-align: -0.04em; background: var(--blue); animation: roleCaret 1s steps(1) infinite; }
 @keyframes roleCaret { 50% { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .role-h1__caret { animation: none; } }
 @media (min-width: 900px) { .role-h1__role { min-height: 1.1em; } }
+.role-h1__caret { background: currentColor; }
+.hero__proof, .hero__copy .lead strong { color: var(--ig-subtitle); }
+.hero-diagram { color: var(--ig-ink); }
+.hero-diagram__card { border-color: var(--ig-border); box-shadow: none; }
+.hero-diagram__plus, .hero-diagram__arrow { color: var(--ig-yellow); }
+.hero-diagram__engine { background: var(--ig-depth); border: 1px solid var(--ig-caption); border-left: 6px solid var(--ig-yellow); box-shadow: none; }
+.hero-diagram__outputs li { font-size: clamp(14px, 1.1vw, 17px); }
+.section-blue { background: var(--ig-depth); }
+.setup-shell { background: var(--ig-paper); padding-top: 0; }
+.setup-header {
+  padding-block: clamp(32px, 5vw, 72px);
+  background: var(--ig-ink);
+  box-shadow: 0 0 0 100vmax var(--ig-ink);
+  clip-path: inset(0 -100vmax);
+}
+.setup-header .lead, .setup-header .eyebrow { color: var(--ig-subtitle); }
+.setup-header .progress__item { background: var(--ig-muted); }
+.setup-header .progress__item:is(.is-complete, .is-current) { background: var(--ig-yellow); }
+.job-page-hero .hero__actions .text-link { color: var(--ig-yellow); }
+.setup-panel, .aside-card, .job-card, .price-card, .carry-card { border-color: var(--ig-border); box-shadow: none; }
+.setup-panel__step, .job-page-hero .eyebrow { width: fit-content; background: var(--ig-yellow); padding: 6px 10px; color: var(--ig-ink); border-radius: 6px; }
+.job-page-list--dark li::before { color: var(--ig-yellow); }
+.job-page-list--dark h2, .member-workflow h2 { color: white; }
+@media (max-width: 900px) {
+  .site-nav__links { background: var(--ig-ink); }
+}

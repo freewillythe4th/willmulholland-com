@@ -21,29 +21,28 @@
     <meta name="twitter:card" content="summary_large_image">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
     <style>
         *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
 
         :root {
-            --ink: #1F1511;
-            --black: #1F1511;
-            --cream: #FFFFFF;
-            --cream-soft: #F4F4F2;
-            --white: #FFFFFF;
-            --gray-mid: #5C4F47;
-            --gray-light: #8B7E73;
-            --accent: #2563EB;
-            --accent-soft: #DBEAFE;
-            --accent-deep: #1E3A8A;
-            --warm-shadow: 0 12px 32px rgba(31,21,17,0.10), 0 2px 8px rgba(31,21,17,0.06);
-            --offset-shadow: 6px 6px 0 rgba(31,21,17,0.14);
+            --ink: var(--ig-ink);
+            --black: var(--ig-ink);
+            --canvas: var(--ig-white);
+            --canvas-soft: var(--ig-paper);
+            --white: var(--ig-white);
+            --gray-mid: var(--ig-muted);
+            --gray-light: var(--ig-muted);
+            --accent: var(--ig-link);
+            --accent-soft: var(--ig-butter);
+            --accent-deep: var(--ig-link);
+            --warm-shadow: 0 12px 32px rgba(14,34,82,0.10), 0 2px 8px rgba(14,34,82,0.06);
+            --offset-shadow: 6px 6px 0 rgba(14,34,82,0.14);
             --ease-smooth: cubic-bezier(0.16, 1, 0.3, 1);
         }
 
         html { scroll-behavior: smooth; }
         body {
-            font-family: 'Inter', sans-serif; background: var(--cream); color: var(--ink);
+            font-family: 'Inter', sans-serif; background: var(--canvas); color: var(--ink);
             overflow-x: hidden; line-height: 1.5; letter-spacing: -0.02em;
         }
         ::selection { background: var(--accent); color: var(--white); }
@@ -55,7 +54,7 @@
             position: fixed; top: 0; left: 0; right: 0; z-index: 1000; padding: 20px 48px;
             display: flex; justify-content: space-between; align-items: center;
             background: rgba(255, 255, 255, 0.82); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
-            border-bottom: 1px solid rgba(31, 21, 17, 0.06); transition: transform 0.4s var(--ease-smooth);
+            border-bottom: 1px solid rgba(14,34,82, 0.06); transition: transform 0.4s var(--ease-smooth);
         }
         nav.nav--hidden { transform: translateY(-100%); }
         .nav-logo { display: inline-flex; align-items: center; gap: 10px; color: var(--black); text-decoration: none; }
@@ -91,14 +90,14 @@
         .wm-hero-cta { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; margin-top: 30px; }
         .wm-hero-cta .go-form { display: inline-flex; align-items: center; gap: 8px; background: var(--accent); color: var(--white); border-radius: 999px; padding: 16px 32px; font-family: 'Inter', sans-serif; font-weight: 600; font-size: 14px; letter-spacing: 1.4px; text-transform: uppercase; text-decoration: none; transition: transform 0.2s var(--ease-smooth), box-shadow 0.2s var(--ease-smooth); }
         .wm-hero-cta .go-form:hover { transform: translateY(-2px); box-shadow: var(--warm-shadow); }
-        .wm-hero-cta .go-work { display: inline-flex; align-items: center; background: transparent; color: var(--ink); border: 1px solid rgba(31,21,17,0.25); border-radius: 999px; padding: 16px 32px; font-family: 'Inter', sans-serif; font-weight: 600; font-size: 14px; letter-spacing: 1.4px; text-transform: uppercase; text-decoration: none; transition: border-color 0.2s; }
+        .wm-hero-cta .go-work { display: inline-flex; align-items: center; background: transparent; color: var(--ink); border: 1px solid rgba(14,34,82,0.25); border-radius: 999px; padding: 16px 32px; font-family: 'Inter', sans-serif; font-weight: 600; font-size: 14px; letter-spacing: 1.4px; text-transform: uppercase; text-decoration: none; transition: border-color 0.2s; }
         .wm-hero-cta .go-work:hover { border-color: var(--ink); }
         #form { scroll-margin-top: 90px; }
 
         /* Form card */
         .form-wrap { max-width: 720px; margin: 28px auto 0; padding: 0 32px 80px; }
         .form-card {
-            background: var(--white); border: 1px solid rgba(31,21,17,0.08); border-radius: 24px;
+            background: var(--white); border: 1px solid rgba(14,34,82,0.08); border-radius: 24px;
             padding: 32px; box-shadow: var(--warm-shadow);
         }
         @media (max-width: 480px) { .form-card { padding: 22px 16px; } }
@@ -172,8 +171,9 @@
         }
     </style>
     <script type="module" src="/js/analytics.js"></script>
+  <link rel="stylesheet" href="/css/ig-brand-tokens.css">
 </head>
-<body>
+<body data-page="work-with-me">
     <!-- Navigation -->
     <nav>
         <a href="/" class="nav-logo"><img src="/images/ig-logo/ig-logo-full.png" alt="Intelligent Growth" style="height:46px;width:auto;display:block;"></a>
@@ -198,7 +198,7 @@
     <!-- Hero -->
     <header class="wm-hero">
         <span class="tag">Work with me</span>
-        <h1>Let's build it together.</h1>
+        <h1>Let's build it <em>together.</em></h1>
         <p>Tell me what you're working on with AI and where you're stuck. I read every one and come back within a day with the next step.</p>
         <p class="reassure">A few short questions, about two minutes.</p>
         <div class="wm-hero-cta">
@@ -212,7 +212,7 @@
         .steps-wrap { max-width: 1000px; margin: 0 auto; padding: 8px 24px 56px; }
         .steps-label { font-family: monospace; font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent); text-align: center; margin-bottom: 26px; }
         .steps-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
-        .step-card { background: var(--white); border: 1px solid rgba(31,21,17,0.10); border-radius: 16px; padding: 26px 24px; box-shadow: var(--warm-shadow); }
+        .step-card { background: var(--white); border: 1px solid rgba(14,34,82,0.10); border-radius: 16px; padding: 26px 24px; box-shadow: var(--warm-shadow); }
         .step-card .sn { font-family: 'Instrument Serif', Georgia, serif; font-size: 34px; line-height: 1; color: var(--accent); margin-bottom: 12px; }
         .step-card h3 { font-size: 16.5px; font-weight: 700; letter-spacing: -0.01em; margin-bottom: 8px; color: var(--ink); }
         .step-card p { font-size: 14px; color: var(--gray-mid); line-height: 1.55; }
@@ -322,7 +322,7 @@
             position: absolute;
             top: 50%;
             height: 10px;
-            border: 1px solid rgba(37,99,235,0.25);
+            border: 1px solid rgba(30,64,175,0.25);
             border-radius: 999px;
             background: var(--accent-soft);
             cursor: pointer;
@@ -343,10 +343,10 @@
             align-items: center;
             justify-content: center;
             overflow: hidden;
-            border: 1px solid rgba(31,21,17,0.14);
+            border: 1px solid rgba(14,34,82,0.14);
             border-radius: 50%;
             background: var(--white);
-            box-shadow: 0 2px 8px rgba(31,21,17,0.10);
+            box-shadow: 0 2px 8px rgba(14,34,82,0.10);
             transform: translate(-50%, -50%);
         }
         .career-logo-chip img {
@@ -362,7 +362,7 @@
         .career-axis {
             position: relative;
             height: 34px;
-            border-top: 1px solid rgba(31,21,17,0.10);
+            border-top: 1px solid rgba(14,34,82,0.10);
         }
         .career-axis-tick {
             position: absolute;
@@ -403,7 +403,7 @@
         .career-row + .career-row,
         .craft-block + .craft-block,
         .writing-row + .writing-row {
-            border-top: 1px solid rgba(31,21,17,0.08);
+            border-top: 1px solid rgba(14,34,82,0.08);
         }
         .career-row::before {
             content: '';
@@ -481,9 +481,9 @@
         }
         .craft-chip {
             padding: 6px 12px;
-            border: 1px solid rgba(31,21,17,0.07);
+            border: 1px solid rgba(14,34,82,0.07);
             border-radius: 8px;
-            background: var(--cream-soft);
+            background: var(--canvas-soft);
             font-family: 'Inter', sans-serif;
             font-size: 13px;
             color: var(--gray-mid);
@@ -750,7 +750,7 @@
                         <a href="https://www.youtube.com/@WillMulholland" target="_blank" rel="noopener" title="YouTube" aria-label="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.5 6.2a3.02 3.02 0 0 0-2.12-2.14C19.5 3.55 12 3.55 12 3.55s-7.5 0-9.38.51A3.02 3.02 0 0 0 .5 6.2 31.6 31.6 0 0 0 0 12a31.6 31.6 0 0 0 .5 5.8 3.02 3.02 0 0 0 2.12 2.14c1.88.51 9.38.51 9.38.51s7.5 0 9.38-.51a3.02 3.02 0 0 0 2.12-2.14A31.6 31.6 0 0 0 24 12a31.6 31.6 0 0 0-.5-5.8zM9.55 15.57V8.43L15.82 12l-6.27 3.57z"/></svg></a>
                     </div>
                 </div>
-                <div class="footer-cta-card" style="background: var(--cream); border-radius: 18px; padding: 40px 32px; display: flex; flex-direction: column; justify-content: center; min-height: 280px; box-shadow: var(--warm-shadow);">
+                <div class="footer-cta-card" style="background: var(--canvas); border-radius: 18px; padding: 40px 32px; display: flex; flex-direction: column; justify-content: center; min-height: 280px; box-shadow: var(--warm-shadow);">
                     <h3 style="font-family: 'Instrument Serif', Georgia, serif; font-size: 36px; font-weight: 400; margin-bottom: 14px; color: var(--ink); line-height: 1.05; letter-spacing: -0.02em;">Tell me what you're building.</h3>
                     <p style="font-size: 16px; color: var(--gray-mid); margin-bottom: 24px; line-height: 1.5;">A few short questions, about two minutes. I come back within a day with the next step.</p>
                     <a href="#form" style="display: inline-block; background: var(--ink); color: #fff; padding: 14px 28px; border-radius: 999px; font-weight: 600; text-decoration: none; text-align: center; align-self: flex-start;">Start the form</a>

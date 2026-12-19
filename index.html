@@ -23,7 +23,6 @@
     <meta name="twitter:image" content="https://intelligentgrowth.app/images/og/og-card.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
     <style>
         *, *::before, *::after {
             margin: 0;
@@ -32,20 +31,20 @@
         }
 
         :root {
-            --black: #1F1511;
-            --ink: #1F1511;
-            --cream: #FFFFFF;
-            --cream-soft: #F4F4F2;
-            --white: #FFFFFF;
-            --gray-dark: #1F1511;
-            --gray-mid: #5C4F47;
-            --gray-light: #8B7E73;
-            --accent: #2563EB;
-            --accent-soft: #DBEAFE;
-            --accent-deep: #1E3A8A;
-            --warm-shadow: 0 12px 32px rgba(31,21,17,0.10), 0 2px 8px rgba(31,21,17,0.06);
-            --warm-shadow-hover: 0 20px 48px rgba(31,21,17,0.16), 0 4px 12px rgba(31,21,17,0.08);
-            --offset-shadow: 6px 6px 0 rgba(31,21,17,0.14);
+            --black: var(--ig-ink);
+            --ink: var(--ig-ink);
+            --canvas: var(--ig-white);
+            --canvas-soft: var(--ig-paper);
+            --white: var(--ig-white);
+            --gray-dark: var(--ig-ink);
+            --gray-mid: var(--ig-muted);
+            --gray-light: var(--ig-muted);
+            --accent: var(--ig-link);
+            --accent-soft: var(--ig-butter);
+            --accent-deep: var(--ig-link);
+            --warm-shadow: 0 12px 32px rgba(14,34,82,0.10), 0 2px 8px rgba(14,34,82,0.06);
+            --warm-shadow-hover: 0 20px 48px rgba(14,34,82,0.16), 0 4px 12px rgba(14,34,82,0.08);
+            --offset-shadow: 6px 6px 0 rgba(14,34,82,0.14);
             --ease-smooth: cubic-bezier(0.16, 1, 0.3, 1);
         }
 
@@ -55,7 +54,7 @@
 
         body {
             font-family: 'Inter', sans-serif;
-            background: var(--cream);
+            background: var(--canvas);
             color: var(--ink);
             cursor: auto;
             overflow-x: hidden;
@@ -65,7 +64,7 @@
 
         /* Display typography */
         .hero h1,
-        .hero-mtn h1,
+        .masthead h1,
         .section-title,
         .footer-cta h2,
         .ig-copy h3,
@@ -160,7 +159,7 @@
             background: rgba(255, 255, 255, 0.82);
             backdrop-filter: blur(10px);
             -webkit-backdrop-filter: blur(10px);
-            border-bottom: 1px solid rgba(31, 21, 17, 0.06);
+            border-bottom: 1px solid rgba(14,34,82, 0.06);
             transition: transform 0.4s var(--ease-smooth);
         }
         nav.nav--hidden { transform: translateY(-100%); }
@@ -282,7 +281,7 @@
             width: 620px;
             height: 620px;
             border-radius: 999px;
-            background: radial-gradient(circle, rgba(31,21,17,0.05) 0%, transparent 65%);
+            background: radial-gradient(circle, rgba(14,34,82,0.05) 0%, transparent 65%);
             top: -320px;
             left: -180px;
             pointer-events: none;
@@ -294,7 +293,7 @@
             width: 480px;
             height: 480px;
             border-radius: 999px;
-            background: radial-gradient(circle, rgba(37,99,235,0.06) 0%, transparent 70%);
+            background: radial-gradient(circle, rgba(30,64,175,0.06) 0%, transparent 70%);
             right: -260px;
             bottom: -340px;
             pointer-events: none;
@@ -740,14 +739,14 @@
 
         /* Newsletter */
         .newsletter {
-            background: linear-gradient(180deg, #f8fbff 0%, #f3f7ff 100%);
+            background: linear-gradient(180deg, #EEF1F7 0%, #EEF1F7 100%);
             color: var(--black);
             padding: 56px 28px;
             text-align: center;
             border-radius: 18px;
             margin-top: 20px;
-            border: 1px solid rgba(37,99,235,0.16);
-            box-shadow: 0 10px 24px rgba(37,99,235,0.08);
+            border: 1px solid rgba(30,64,175,0.16);
+            box-shadow: 0 10px 24px rgba(30,64,175,0.08);
         }
 
         .newsletter .section-tag::before {
@@ -832,7 +831,7 @@
             max-width: 1000px;
             display: grid;
             grid-template-columns: 1.05fr 1fr;
-            border: 1px solid rgba(31,21,17,0.08);
+            border: 1px solid rgba(14,34,82,0.08);
             border-radius: 18px;
             overflow: hidden;
             background: #fff;
@@ -853,7 +852,7 @@
             background: linear-gradient(0deg, rgba(0,0,0,0.35), rgba(0,0,0,0.1));
         }
         .ig-play-dot {
-            width: 62px; height: 62px; border-radius: 14px; background: rgba(37,99,235,0.94);
+            width: 62px; height: 62px; border-radius: 14px; background: rgba(30,64,175,0.94);
             display: flex; align-items: center; justify-content: center;
         }
         .ig-copy { padding: 20px 22px; }
@@ -971,7 +970,7 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            color: var(--cream);
+            color: var(--canvas);
             opacity: 0.72;
             text-decoration: none;
             transition: opacity 0.3s var(--ease-smooth), transform 0.3s var(--ease-smooth);
@@ -1048,7 +1047,7 @@
 
         /* Offer package section */
         .package-section {
-            background: var(--cream-soft);
+            background: var(--canvas-soft);
             margin: 0;
             padding: 100px 48px;
             max-width: none;
@@ -1066,12 +1065,12 @@
             background: var(--white);
             border: 1px solid var(--ink);
             border-radius: 18px;
-            box-shadow: 6px 6px 0 rgba(31,21,17,0.14);
+            box-shadow: 6px 6px 0 rgba(14,34,82,0.14);
             margin-bottom: 22px;
             transition: transform 0.4s var(--ease-smooth), box-shadow 0.4s var(--ease-smooth);
         }
         .package-row:last-child { margin-bottom: 0; }
-        .package-row:hover { transform: translate(-2px,-2px); box-shadow: 9px 9px 0 rgba(31,21,17,0.16); }
+        .package-row:hover { transform: translate(-2px,-2px); box-shadow: 9px 9px 0 rgba(14,34,82,0.16); }
         .package-content {
             max-width: 720px;
         }
@@ -1141,7 +1140,7 @@
         .timeline-block {
             margin-top: 48px;
             padding-top: 32px;
-            border-top: 1px solid rgba(31,21,17,0.12);
+            border-top: 1px solid rgba(14,34,82,0.12);
         }
         .timeline-pill {
             display: inline-block;
@@ -1155,7 +1154,7 @@
             text-transform: uppercase;
             margin-bottom: 24px;
         }
-        .timeline-pill.warm { background: rgba(31,21,17,0.08); color: var(--ink); }
+        .timeline-pill.warm { background: rgba(14,34,82,0.08); color: var(--ink); }
         .timeline-grid {
             display: grid;
             grid-template-columns: repeat(5, 1fr);
@@ -1166,7 +1165,7 @@
         .timeline-day {
             padding: 20px;
             background: #fff;
-            border: 1px solid rgba(31,21,17,0.08);
+            border: 1px solid rgba(14,34,82,0.08);
             border-radius: 12px;
             min-height: 140px;
             display: flex;
@@ -1221,7 +1220,7 @@
         }
         @media (max-width: 800px) { .faq-section { padding: 60px 24px; } }
         .faq-item {
-            border-bottom: 1px solid rgba(31,21,17,0.12);
+            border-bottom: 1px solid rgba(14,34,82,0.12);
         }
         .faq-q {
             width: 100%;
@@ -1366,13 +1365,13 @@
 
         /* AI Install Sprint deep dive */
         .install-deep-section {
-            background: var(--cream);
+            background: var(--canvas);
             padding: 80px 48px;
         }
         .install-card {
             max-width: 1400px;
             margin: 0 auto;
-            background: var(--cream-soft);
+            background: var(--canvas-soft);
             border: 1.5px solid var(--ink);
             border-radius: 24px;
             padding: 64px 56px;
@@ -1510,8 +1509,9 @@
     </style>
     <script type="module" src="/js/analytics.js"></script>
     <script src="/js/signup-security.js"></script>
+  <link rel="stylesheet" href="/css/ig-brand-tokens.css">
 </head>
-<body>
+<body data-page="index">
     <!-- Custom Cursor -->
     <div class="cursor"></div>
 
@@ -1539,53 +1539,7 @@
 
     <!-- Hero -->
     <style>
-        .hero.hero-2col { display: grid; grid-template-columns: 1.05fr 0.92fr; gap: 56px; align-items: center; text-align: left; }
-        .hero.hero-2col .trust-strip { grid-column: 1 / -1; flex-wrap: nowrap; justify-content: space-between; max-width: none; }
-        .hero-graphic { display: flex; justify-content: center; }
-        /* Second-brain file-tree visual (hero) */
-        .brain-card { width: 100%; max-width: 390px; background: var(--white); border: 1px solid var(--ink); border-radius: 16px; box-shadow: var(--offset-shadow); overflow: hidden; transform: rotate(1.5deg); }
-        .brain-bar { display: flex; align-items: center; gap: 7px; padding: 12px 16px; border-bottom: 1px solid rgba(31,21,17,0.08); }
-        .brain-bar i { width: 11px; height: 11px; border-radius: 50%; display: inline-block; }
-        .brain-bar .d1 { background: #E06C5A; } .brain-bar .d2 { background: #E0B44A; } .brain-bar .d3 { background: #4FA56B; }
-        .brain-bar span { margin-left: 8px; font-family: monospace; font-size: 12px; color: var(--gray-light); }
-        .brain-body { padding: 18px 20px 20px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13.5px; line-height: 1.5; }
-        .bt { display: flex; align-items: baseline; gap: 10px; padding: 3px 0; color: var(--ink); }
-        .bt-i { padding-left: 18px; } .bt-ii { padding-left: 36px; }
-        .bt-folder { color: var(--accent-deep); font-weight: 700; }
-        .bt-file { color: var(--ink); }
-        .bt-note { color: var(--gray-light); font-size: 12px; margin-left: auto; white-space: nowrap; }
-        .brain-badge { margin-top: 16px; display: inline-block; font-family: monospace; font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; padding: 7px 12px; border-radius: 999px; background: var(--accent-soft); color: var(--accent-deep); font-weight: 700; }
-        .brain-cursor { display: inline-block; width: 8px; height: 1.05em; background: var(--accent); margin-left: 2px; transform: translateY(2px); animation: brainBlink 1.05s step-end infinite; }
-        @keyframes brainBlink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
-        /* Staggered type-in reveal for each row */
-        .brain-card .bt, .brain-card .brain-badge { opacity: 0; transform: translateY(6px); transition: opacity 0.5s var(--ease-smooth), transform 0.5s var(--ease-smooth); }
-        .brain-card.brain-in .bt, .brain-card.brain-in .brain-badge { opacity: 1; transform: translateY(0); }
-        .brain-card.brain-in .bt:nth-child(1) { transition-delay: 0.05s; }
-        .brain-card.brain-in .bt:nth-child(2) { transition-delay: 0.16s; }
-        .brain-card.brain-in .bt:nth-child(3) { transition-delay: 0.27s; }
-        .brain-card.brain-in .bt:nth-child(4) { transition-delay: 0.38s; }
-        .brain-card.brain-in .bt:nth-child(5) { transition-delay: 0.49s; }
-        .brain-card.brain-in .bt:nth-child(6) { transition-delay: 0.60s; }
-        .brain-card.brain-in .bt:nth-child(7) { transition-delay: 0.71s; }
-        .brain-card.brain-in .brain-badge { transition-delay: 0.84s; }
-        @media (max-width: 900px) {
-            .hero.hero-2col { grid-template-columns: 1fr; gap: 34px; }
-            .hero-graphic { justify-content: flex-start; }
-            .brain-card { transform: none; }
-            .hero.hero-2col .trust-strip { flex-wrap: wrap; justify-content: flex-start; }
-        }
-        @media (prefers-reduced-motion: reduce) {
-            .brain-cursor { animation: none; }
-            .brain-card .bt, .brain-card .brain-badge { opacity: 1; transform: none; transition: none; }
-        }
-    </style>
-    <style>
-      .hero-mtn{position:relative;max-width:none !important;min-height:auto;display:flex;align-items:center;padding:150px 48px 70px;background:radial-gradient(1100px 620px at 82% 4%,rgba(37,99,235,0.10),transparent 60%),radial-gradient(720px 480px at 2% 96%,rgba(163,230,53,0.07),transparent 58%),var(--cream);overflow:hidden}
-      .hero-mtn::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(31,21,17,0.055) 1px,transparent 1.5px);background-size:28px 28px;mask-image:radial-gradient(900px 600px at 78% 26%,rgba(0,0,0,0.7),transparent 72%);-webkit-mask-image:radial-gradient(900px 600px at 78% 26%,rgba(0,0,0,0.7),transparent 72%);pointer-events:none}
-      .hero-mtn-inner{position:relative;z-index:2;max-width:1180px;margin:0 auto;width:100%;display:grid;grid-template-columns:1.04fr 0.96fr;gap:64px;align-items:center}
-      .hero-mtn h1{color:var(--ink) !important}
-      .hero-mtn .hero-sub{color:var(--gray-mid)}
-      .trust-section{background:var(--cream);padding:34px 48px 6px}
+      .trust-section{background:var(--canvas);padding:34px 48px 6px}
       .trust-section .trust-strip{justify-content:center;max-width:1100px;margin:0 auto !important;flex-wrap:wrap !important}
       @media (max-width:640px){
         .trust-section{padding:26px 24px 2px}
@@ -1595,47 +1549,30 @@
         .trust-section .trust-strip img[alt="Startmate"]{height:15px !important}
         .trust-section .trust-strip span span{font-size:13px !important}
       }
-      @media (max-width:900px){.hero-mtn{min-height:auto;padding:120px 24px 70px}.hero-mtn-inner{grid-template-columns:1fr;gap:38px}}
     </style>
-    <section class="hero-mtn">
-      <div class="hero-mtn-inner">
+    <section class="masthead">
+      <div class="masthead-inner">
         <div class="hero-col-left">
         <div class="hero-eyebrow" style="color: var(--accent-deep); margin-bottom: 20px; position: relative; z-index: 2;">AI marketing systems for teams that ship every week</div>
-        <h1 style="font-size: clamp(40px, 5.6vw, 84px); line-height: 1.0; letter-spacing: -0.015em; position: relative; z-index: 2; max-width: 940px; text-wrap: balance;">
-            Ship marketing as fast as you ship product.
+        <h1>
+            Ship marketing as fast as you <em>ship product.</em>
         </h1>
         <p class="hero-sub" style="margin-top: 26px; position: relative; z-index: 2; max-width: 600px; font-size: clamp(17px, 1.6vw, 21px); line-height: 1.55;">
             <span>Your product ships every week. Marketing covers a fraction of it. I build you a <b style="color: var(--ink); font-weight: 600;">Marketing Brain</b>: an AI system that turns every release into positioning, messaging and ready-to-publish assets, so the launch never waits on marketing.</span>
         </p>
         <div class="hero-cta" id="subscribe" style="margin-top: 32px; position: relative; z-index: 2; scroll-margin-top: 90px; display: flex; flex-direction: column; align-items: flex-start; gap: 0;">
             <form data-signup-action="subscribe" id="heroSubscribe" style="display: flex; gap: 10px; flex-wrap: wrap; width: 100%; max-width: 560px;">
-                <input type="email" id="heroEmail" name="email" placeholder="Enter your email" required style="flex: 1; min-width: 220px; padding: 16px 18px; border: 1px solid rgba(31,21,17,0.25); border-radius: 999px; font-size: 16px; font-family: inherit; outline: none; background: var(--white); color: var(--ink);">
-                <button type="submit" id="heroSubscribeBtn" class="btn-primary" style="background: var(--accent); border: none; cursor: pointer; font-family: inherit; white-space: nowrap;">Get the playbooks</button>
+                <input type="email" id="heroEmail" aria-label="Email address" name="email" placeholder="Enter your email" required style="flex: 1; min-width: 220px; padding: 16px 18px; border: 1px solid rgba(14,34,82,0.25); border-radius: 999px; font-size: 16px; font-family: inherit; outline: none; background: var(--white); color: var(--ink);">
+                <button type="submit" id="heroSubscribeBtn" class="btn-primary" style="border: none; cursor: pointer; font-family: inherit; white-space: nowrap;">Get the playbooks</button>
               <input type="text" name="honeypot" value="" hidden style="display:none" tabindex="-1" aria-hidden="true" autocomplete="off" data-lpignore="true" data-1p-ignore>
             </form>
             <p data-signup-confirmation-note style="font-size:12px;line-height:1.5;margin:8px 0;width:100%">One confirmation email first, then you're in. Previously unsubscribed? <a href="mailto:will@intelligentgrowth.app">Email Will to rejoin</a>.</p>
             <p id="heroSubscribeMsg" style="font-size: 14px; color: var(--gray-mid); margin-top: 16px;">Free when you join: the 5-day Build Your Marketing Brain email course. 160+ marketers are already building theirs. <a href="/workshop" style="color: var(--accent-deep); text-decoration: none; font-weight: 600;">Or join the free workshop &rarr;</a></p>
-            <a href="/quiz" style="margin-top: 12px; color: var(--accent-deep); font-size: 14px;">Take the 2-minute AI Marketer Archetype Quiz &rarr;</a>
+            <a href="/quiz" class="quiz-link">Take the 2-minute AI Marketer Archetype Quiz &rarr;</a>
         </div>
         </div>
 
         <div class="hero-graphic">
-          <style>
-            .mb-hub{width:100%;max-width:430px;background:var(--white);border:1px solid var(--ink);border-radius:18px;box-shadow:var(--offset-shadow);padding:26px 26px 28px}
-            .mb-cap{font-family:'Inter',sans-serif;font-weight:700;font-size:11px;letter-spacing:0.14em;text-transform:uppercase;color:var(--gray-light);margin-bottom:13px;display:flex;align-items:center;gap:8px}
-            .mb-cap::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--accent)}
-            .mb-row{display:flex;flex-wrap:wrap;gap:6px}
-            .mb-chip{font-size:12.5px;font-weight:500;padding:6px 11px;border-radius:8px;background:var(--cream-soft);color:var(--gray-mid);border:1px solid rgba(31,21,17,0.07);white-space:nowrap}
-            .mb-flow{display:flex;justify-content:center;padding:8px 0;color:var(--accent)}
-            .mb-core{display:flex;align-items:center;gap:14px;background:var(--ink);border-radius:14px;padding:16px 18px;color:#fff;box-shadow:0 16px 34px rgba(31,21,17,0.22)}
-            .mb-core-t{font-family:'Instrument Serif',Georgia,serif;font-size:23px;line-height:1.04}
-            .mb-core-s{font-family:monospace;font-size:10px;letter-spacing:0.12em;text-transform:uppercase;color:rgba(255,255,255,0.55);margin-top:4px}
-            .mb-out .mb-chip{background:var(--accent-soft);color:var(--accent-deep);border-color:rgba(37,99,235,0.16);font-weight:600}
-            .mb-pulse{animation:mbPulse 2.8s ease-in-out infinite}
-            @keyframes mbPulse{0%,100%{opacity:0.9}50%{opacity:0.4}}
-            @media(max-width:900px){.mb-hub{transform:none;max-width:none}}
-            @media(prefers-reduced-motion:reduce){.mb-pulse{animation:none}}
-          </style>
           <div class="mb-hub" id="heroBrain" aria-hidden="true">
             <div class="mb-cap">What goes in</div>
             <div class="mb-row">
@@ -1643,13 +1580,7 @@
             </div>
             <div class="mb-flow"><svg width="24" height="22" viewBox="0 0 24 22" fill="none"><path d="M12 1 V16 M6 11 L12 17 L18 11" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
             <div class="mb-core">
-              <svg width="48" height="48" viewBox="0 0 48 48" fill="none" style="flex-shrink:0">
-                <circle cx="24" cy="24" r="22" stroke="rgba(255,255,255,0.16)" stroke-width="1.5"/>
-                <g class="mb-pulse" stroke="#fff" stroke-width="1.4" stroke-linecap="round">
-                  <line x1="24" y1="24" x2="13" y2="15"/><line x1="24" y1="24" x2="35" y2="15"/><line x1="24" y1="24" x2="14" y2="33"/><line x1="24" y1="24" x2="34" y2="33"/><line x1="24" y1="24" x2="24" y2="10"/>
-                </g>
-                <g fill="#fff"><circle cx="24" cy="24" r="3.6"/><circle cx="13" cy="15" r="2.3"/><circle cx="35" cy="15" r="2.3"/><circle cx="14" cy="33" r="2.3"/><circle cx="34" cy="33" r="2.3"/><circle cx="24" cy="10" r="2.3"/></g>
-              </svg>
+              <img src="/images/quiz-network.svg" width="100" height="90" alt="">
               <div>
                 <div class="mb-core-t">your marketing brain</div>
                 <div class="mb-core-s">one context, every launch</div>
@@ -1678,12 +1609,12 @@
         <div class="trust-strip" style="margin-top: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 18px 22px; opacity: 0.85; position: relative; z-index: 2;">
             <img src="images/blinq/logo.svg" alt="Blinq" style="height: 22px; width: auto; filter: grayscale(100%);">
             <img src="images/ebay/logo.svg" alt="eBay" style="height: 22px; width: auto; filter: grayscale(100%);">
-            <span style="display: inline-flex; align-items: center; gap: 8px;"><img src="images/prompt-cowboy/logo.png" alt="Prompt Cowboy" style="height: 22px; width: 22px; filter: grayscale(100%);"><span style="font-size: 15px; font-weight: 700; letter-spacing: -0.01em; color: #1a1a1a;">Prompt Cowboy</span></span>
+            <span style="display: inline-flex; align-items: center; gap: 8px;"><img src="images/prompt-cowboy/logo.png" alt="Prompt Cowboy" style="height: 22px; width: 22px; filter: grayscale(100%);"><span style="font-size: 15px; font-weight: 700; letter-spacing: -0.01em; color: #0E2252;">Prompt Cowboy</span></span>
             <img src="images/kfc/logo.svg" alt="KFC" style="height: 22px; width: auto; filter: grayscale(100%);">
             <img src="images/velocity/logo.svg" alt="Velocity Frequent Flyer" style="height: 28px; width: auto; filter: grayscale(100%);">
-            <span style="display: inline-flex; align-items: center; gap: 8px;"><img src="images/nextdocs/logo.png" alt="NextDocs" style="height: 22px; width: 22px; filter: grayscale(100%);"><span style="font-size: 15px; font-weight: 700; letter-spacing: -0.01em; color: #1a1a1a;">NextDocs</span></span>
-            <img src="images/startmate/logo.svg" alt="Startmate" style="height: 18px; width: auto; color: #1a1a1a;">
-            <img src="images/ogilvy/logo.svg" alt="Ogilvy" style="height: 22px; width: auto; color: #1a1a1a; filter: grayscale(100%);">
+            <span style="display: inline-flex; align-items: center; gap: 8px;"><img src="images/nextdocs/logo.png" alt="NextDocs" style="height: 22px; width: 22px; filter: grayscale(100%);"><span style="font-size: 15px; font-weight: 700; letter-spacing: -0.01em; color: #0E2252;">NextDocs</span></span>
+            <img src="images/startmate/logo.svg" alt="Startmate" style="height: 18px; width: auto; color: #0E2252;">
+            <img src="images/ogilvy/logo.svg" alt="Ogilvy" style="height: 22px; width: auto; color: #0E2252; filter: grayscale(100%);">
             <img src="images/clemenger-bbdo/bbdo.svg" alt="BBDO" style="height: 22px; width: auto; filter: grayscale(100%);">
         </div>
     </section>
@@ -1701,10 +1632,10 @@
                 <p>8+ years in B2B product marketing. Agency years at Ogilvy and BBDO, then eBay's ads business, then first product marketer at Blinq. I am the PMM who builds the system, writes the copy and ships the launch.</p>
                 <p>Everything I teach, I run on my own work first. The systems doing my research, content and follow-up every day are the proof. Every output is the demo.</p>
                 <ul style="list-style: none; margin: 26px 0 0; padding: 0;">
-                    <li style="position: relative; padding: 10px 0 10px 26px; font-size: 16px; color: var(--gray-mid); line-height: 1.5; border-top: 1px solid rgba(31,21,17,0.08);"><span style="position: absolute; left: 0; color: var(--accent); font-weight: 700;">&rarr;</span>$180M+ launched, a product scaled from 2k to 55k weekly active users, GTM at Blinq and eBay</li>
-                    <li style="position: relative; padding: 10px 0 10px 26px; font-size: 16px; color: var(--gray-mid); line-height: 1.5; border-top: 1px solid rgba(31,21,17,0.08);"><span style="position: absolute; left: 0; color: var(--accent); font-weight: 700;">&rarr;</span>Keynote speaker at Product Marketing Alliance, Generate Summit, Canva and Salesforce</li>
-                    <li style="position: relative; padding: 10px 0 10px 26px; font-size: 16px; color: var(--gray-mid); line-height: 1.5; border-top: 1px solid rgba(31,21,17,0.08);"><span style="position: absolute; left: 0; color: var(--accent); font-weight: 700;">&rarr;</span>Angel investor and mentor with Startmate (S23, W23, S24)</li>
-                    <li style="position: relative; padding: 10px 0 10px 26px; font-size: 16px; color: var(--gray-mid); line-height: 1.5; border-top: 1px solid rgba(31,21,17,0.08);"><span style="position: absolute; left: 0; color: var(--accent); font-weight: 700;">&rarr;</span>Publisher of the Intelligent Growth newsletter, read by 100+ growth leaders</li>
+                    <li style="position: relative; padding: 10px 0 10px 26px; font-size: 16px; color: var(--gray-mid); line-height: 1.5; border-top: 1px solid rgba(14,34,82,0.08);"><span style="position: absolute; left: 0; color: var(--accent); font-weight: 700;">&rarr;</span>$180M+ launched, a product scaled from 2k to 55k weekly active users, GTM at Blinq and eBay</li>
+                    <li style="position: relative; padding: 10px 0 10px 26px; font-size: 16px; color: var(--gray-mid); line-height: 1.5; border-top: 1px solid rgba(14,34,82,0.08);"><span style="position: absolute; left: 0; color: var(--accent); font-weight: 700;">&rarr;</span>Keynote speaker at Product Marketing Alliance, Generate Summit, Canva and Salesforce</li>
+                    <li style="position: relative; padding: 10px 0 10px 26px; font-size: 16px; color: var(--gray-mid); line-height: 1.5; border-top: 1px solid rgba(14,34,82,0.08);"><span style="position: absolute; left: 0; color: var(--accent); font-weight: 700;">&rarr;</span>Angel investor and mentor with Startmate (S23, W23, S24)</li>
+                    <li style="position: relative; padding: 10px 0 10px 26px; font-size: 16px; color: var(--gray-mid); line-height: 1.5; border-top: 1px solid rgba(14,34,82,0.08);"><span style="position: absolute; left: 0; color: var(--accent); font-weight: 700;">&rarr;</span>Publisher of the Intelligent Growth newsletter, read by 100+ growth leaders</li>
                 </ul>
             </div>
             <div class="about-image" style="background: none; overflow: hidden;">
@@ -1722,26 +1653,26 @@
       .collapse-head h2 { font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; font-size: clamp(34px, 5vw, 58px); line-height: 1.0; letter-spacing: -0.02em; color: var(--ink); }
       .collapse-head h2 em { font-style: italic; }
       .collapse-head p { font-size: 18px; color: var(--gray-mid); line-height: 1.55; margin-top: 22px; max-width: 600px; }
-      .collapse-card { background: var(--white); border: 1px solid rgba(31,21,17,0.10); border-radius: 22px; padding: 44px 44px 38px; box-shadow: var(--offset-shadow); }
+      .collapse-card { background: var(--white); border: 1px solid rgba(14,34,82,0.10); border-radius: 22px; padding: 44px 44px 38px; box-shadow: var(--offset-shadow); }
       .collapse-card .row-label { font-family: monospace; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 16px; }
       .collapse-card .before .row-label { color: var(--gray-light); }
       .collapse-card .chain { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 6px; }
       .collapse-card .chip { font-size: 13.5px; font-weight: 500; padding: 8px 13px; border-radius: 8px; white-space: nowrap; line-height: 1; }
-      .collapse-card .before .chip { background: var(--cream-soft); color: var(--gray-mid); border: 1px solid rgba(31,21,17,0.06); }
+      .collapse-card .before .chip { background: var(--canvas-soft); color: var(--gray-mid); border: 1px solid rgba(14,34,82,0.06); }
       .collapse-card .arrow { color: var(--gray-light); font-size: 13px; opacity: 0.6; }
       .collapse-card .before .meta { margin-top: 18px; font-size: 14px; color: var(--gray-light); display: flex; gap: 18px; flex-wrap: wrap; align-items: center; }
       .collapse-card .before .meta .dot { width: 3px; height: 3px; border-radius: 50%; background: var(--gray-light); display: inline-block; }
       .collapse-card .strike-note { color: #B0413E; font-weight: 600; }
       .collapse-card .fold { display: flex; align-items: center; gap: 18px; margin: 30px 0; }
-      .collapse-card .fold .line { flex: 1; height: 1px; background: rgba(31,21,17,0.10); }
+      .collapse-card .fold .line { flex: 1; height: 1px; background: rgba(14,34,82,0.10); }
       .collapse-card .fold .pill { font-family: monospace; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent-deep); background: var(--accent-soft); padding: 7px 14px; border-radius: 999px; white-space: nowrap; }
       .collapse-card .after .row-label { color: var(--accent); }
       .collapse-card .after-flow { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
       .collapse-card .brief-node { font-size: 14px; font-weight: 600; padding: 12px 18px; border-radius: 10px; background: var(--ink); color: #fff; white-space: nowrap; }
-      .collapse-card .brain-node { display: flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 700; padding: 12px 18px; border-radius: 10px; background: var(--accent); color: #fff; white-space: nowrap; box-shadow: 0 8px 20px rgba(37,99,235,0.28); }
+      .collapse-card .brain-node { display: flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 700; padding: 12px 18px; border-radius: 10px; background: var(--accent); color: #fff; white-space: nowrap; box-shadow: 0 8px 20px rgba(30,64,175,0.28); }
       .collapse-card .flow-arrow { color: var(--accent); font-size: 20px; font-weight: 700; }
       .collapse-card .out-stack { display: flex; flex-wrap: wrap; gap: 7px; flex: 1; min-width: 260px; }
-      .collapse-card .after .chip { background: var(--accent-soft); color: var(--accent-deep); border: 1px solid rgba(37,99,235,0.14); font-weight: 600; }
+      .collapse-card .after .chip { background: var(--accent-soft); color: var(--accent-deep); border: 1px solid rgba(30,64,175,0.14); font-weight: 600; }
       .collapse-card .after .meta { margin-top: 20px; font-size: 14.5px; color: var(--gray-mid); }
       .collapse-card .after .meta strong { color: var(--ink); }
       .collapse-payoff { margin-top: 40px; text-align: center; }
@@ -1750,8 +1681,8 @@
       .collapse-payoff .big .to { color: var(--ink); }
       .collapse-payoff .sub { color: var(--gray-mid); margin-top: 10px; font-style: italic; font-family: 'Instrument Serif', Georgia, serif; font-size: 19px; }
       /* Separate the two worlds into distinct panels */
-      .collapse-card .before { background: var(--cream-soft); border: 1px solid rgba(31,21,17,0.07); border-radius: 16px; padding: 26px 26px 24px; }
-      .collapse-card .after { background: #fff; border: 1.5px solid var(--accent); border-radius: 16px; padding: 26px 26px 24px; box-shadow: 0 12px 32px rgba(37,99,235,0.10); }
+      .collapse-card .before { background: var(--canvas-soft); border: 1px solid rgba(14,34,82,0.07); border-radius: 16px; padding: 26px 26px 24px; }
+      .collapse-card .after { background: #fff; border: 1.5px solid var(--accent); border-radius: 16px; padding: 26px 26px 24px; box-shadow: 0 12px 32px rgba(30,64,175,0.10); }
       .collapse-card .row-label, .collapse-card .fold .pill, .fr-head, .fb-cap { font-family: 'Inter', sans-serif; }
       .collapse-card .fold { margin: 18px 0; }
       .collapse-card .fold .pill { font-weight: 700; }
@@ -1769,17 +1700,17 @@
       .fan-left { display: flex; flex-direction: column; align-items: stretch; gap: 8px; position: relative; z-index: 2; }
       .fan-left .brief-node { text-align: center; }
       .fan-feed { text-align: center; color: var(--accent); font-size: 17px; font-weight: 700; line-height: 1; }
-      .fan-brain { background: var(--ink); border-radius: 16px; padding: 20px 20px 18px; color: #fff; box-shadow: 0 16px 36px rgba(31,21,17,0.28); }
+      .fan-brain { background: var(--ink); border-radius: 16px; padding: 20px 20px 18px; color: #fff; box-shadow: 0 16px 36px rgba(14,34,82,0.28); }
       .collapse-card.collapse-in .fan-brain { animation: fanBrainGlow 2.8s ease-in-out 1.4s infinite; }
-      @keyframes fanBrainGlow { 0%, 100% { box-shadow: 0 16px 36px rgba(31,21,17,0.28); } 50% { box-shadow: 0 16px 44px rgba(37,99,235,0.42); } }
+      @keyframes fanBrainGlow { 0%, 100% { box-shadow: 0 16px 36px rgba(14,34,82,0.28); } 50% { box-shadow: 0 16px 44px rgba(30,64,175,0.42); } }
       .fb-cap { font-family: monospace; font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(255,255,255,0.6); display: flex; align-items: center; gap: 7px; margin-bottom: 9px; }
-      .fb-dot { width: 7px; height: 7px; border-radius: 50%; background: #A3E635; display: inline-block; animation: fbPulse 1.8s ease-in-out infinite; }
+      .fb-dot { width: 7px; height: 7px; border-radius: 50%; background: #FDE047; display: inline-block; animation: fbPulse 1.8s ease-in-out infinite; }
       @keyframes fbPulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
       .fb-title { font-family: 'Instrument Serif', Georgia, serif; font-size: 25px; line-height: 1.02; letter-spacing: -0.01em; }
       .fb-src { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 12px; }
       .fb-src span { font-family: monospace; font-size: 10.5px; padding: 4px 9px; border-radius: 999px; background: rgba(255,255,255,0.10); border: 1px solid rgba(255,255,255,0.14); color: rgba(255,255,255,0.82); }
       .fan-rows { display: flex; flex-direction: column; gap: 10px; position: relative; z-index: 2; }
-      .fan-row { background: var(--white); border: 1px solid rgba(31,21,17,0.12); border-radius: 12px; padding: 13px 16px 12px; box-shadow: 4px 4px 0 rgba(31,21,17,0.10); }
+      .fan-row { background: var(--white); border: 1px solid rgba(14,34,82,0.12); border-radius: 12px; padding: 13px 16px 12px; box-shadow: 4px 4px 0 rgba(14,34,82,0.10); }
       .fr-head { font-family: monospace; font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent-deep); font-weight: 700; margin-bottom: 8px; }
       .fr-head em { font-style: normal; font-weight: 400; text-transform: none; letter-spacing: 0; color: var(--gray-light); margin-left: 7px; }
       .fr-chips { display: flex; flex-wrap: wrap; gap: 6px; }
@@ -1929,7 +1860,7 @@
             var d = 'M' + bx + ',' + by +
                     ' C' + (bx + dx * 0.5) + ',' + by + ' ' +
                     (rx - dx * 0.45) + ',' + ry + ' ' + rx + ',' + ry;
-            [['#1F1511', 5.5, 0], ['#2563EB', 3, 0.06], ['#FFFFFF', 1.2, 0.12]].forEach(function (layer) {
+            [['#0E2252', 5.5, 0], ['#1E40AF', 3, 0.06], ['#FFFFFF', 1.2, 0.12]].forEach(function (layer) {
               var p = document.createElementNS(NS, 'path');
               p.setAttribute('d', d);
               p.setAttribute('pathLength', '1');
@@ -1944,7 +1875,7 @@
             var g = document.createElementNS(NS, 'g');
             g.setAttribute('opacity', '0');
             var halo = document.createElementNS(NS, 'circle');
-            halo.setAttribute('r', '5'); halo.setAttribute('fill', '#2563EB'); halo.setAttribute('opacity', '0.45');
+            halo.setAttribute('r', '5'); halo.setAttribute('fill', '#1E40AF'); halo.setAttribute('opacity', '0.45');
             var core = document.createElementNS(NS, 'circle');
             core.setAttribute('r', '2.4'); core.setAttribute('fill', '#fff');
             g.appendChild(halo); g.appendChild(core);
@@ -2006,7 +1937,7 @@
                     <p>A free room for marketers and founders swapping what's working with AI. The workflows, the stuff that flopped, and the job you need to move this week.</p>
                     <p style="font-size: 14px; color: var(--accent); margin-top: 18px; font-weight: 600;">Join the community &rarr;</p>
                 </div>
-                <div class="package-counter">01</div>
+                <div class="package-counter">1.</div>
             </a>
 
             <a id="card-learn" href="/workshop" class="package-row" style="text-decoration:none; color:inherit;">
@@ -2017,7 +1948,7 @@
                     <p>Watch a Marketing Brain built live on screen in a free workshop. Then build your own in the cohort. You walk out running it yourself, not hooked on another tool.</p>
                     <p style="font-size: 14px; color: var(--accent); margin-top: 18px; font-weight: 600;">See the workshop &rarr;</p>
                 </div>
-                <div class="package-counter">02</div>
+                <div class="package-counter">2.</div>
             </a>
 
             <a id="card-work" href="/work-with-me" class="package-row" style="text-decoration:none; color:inherit;">
@@ -2028,7 +1959,7 @@
                     <p>I build your Marketing Brain in your stack, and train your team to run it. When I leave, the capability stays.</p>
                     <p style="font-size: 14px; color: var(--accent); margin-top: 18px; font-weight: 600;">Work with me &rarr;</p>
                 </div>
-                <div class="package-counter">03</div>
+                <div class="package-counter">3.</div>
             </a>
         </div>
     </section>
@@ -2130,7 +2061,7 @@
 
     <!-- Count-up stat band -->
     <style>
-        .stat-band { background: var(--cream-soft); max-width: none; margin: 0; padding: 80px 48px; }
+        .stat-band { background: var(--canvas-soft); max-width: none; margin: 0; padding: 80px 48px; }
         .stat-band-inner { max-width: 980px; margin: 0 auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
         .stat-band .stat { text-align: center; }
         .stat-band .stat b {
@@ -2205,8 +2136,8 @@
         <div class="stage-grid" style="max-width: 1040px; margin: 0 auto; display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 44px; align-items: center;">
             <img src="images/speaking/generate-mic.jpg" alt="Will Mulholland speaking at Generate Summit 2025" loading="lazy" style="width: 100%; border: 1px solid rgba(255,255,255,0.16); border-radius: 18px; box-shadow: var(--offset-shadow); display: block;">
             <div>
-                <div class="section-tag" style="color: rgba(255,255,255,0.65);"><span style="width: 8px; height: 8px; border-radius: 50%; background: #A3E635; display: inline-block;"></span>On stage</div>
-                <h2 style="font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; font-size: clamp(28px, 3.6vw, 42px); line-height: 1.04; letter-spacing: -0.02em; color: var(--cream); margin-bottom: 16px;">500+ growth leaders, trained live.</h2>
+                <div class="section-tag" style="color: rgba(255,255,255,0.65);"><span style="width: 8px; height: 8px; border-radius: 50%; background: #FDE047; display: inline-block;"></span>On stage</div>
+                <h2 style="font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; font-size: clamp(28px, 3.6vw, 42px); line-height: 1.04; letter-spacing: -0.02em; color: var(--canvas); margin-bottom: 16px;">500+ growth leaders, trained live.</h2>
                 <p style="font-size: 17px; color: rgba(255,255,255,0.78); line-height: 1.6;">I keynote and run AI marketing sessions at Product Marketing Alliance, Generate Summit, Canva and Salesforce events. The free workshop is the same thing in a smaller room, on your screen.</p>
                 <div class="stage-logos" style="display: flex; align-items: center; gap: 30px; flex-wrap: wrap; margin-top: 30px;">
                     <img src="images/events/pma.png" alt="Product Marketing Alliance" loading="lazy" style="height: 24px; width: auto; filter: brightness(0) invert(1); opacity: 0.72;">
@@ -2241,7 +2172,7 @@
                 <p>Charlotte Norman (ex-Canva) runs marketing solo at Adora and built an AI system that keeps her whole team aligned.</p>
                 <p>Watch her build it live on screen in 38 minutes.</p>
                 <div class="ig-actions">
-                    <a href="/podcast" class="btn-primary" style="background: var(--accent);">Watch Episode</a>
+                    <a href="/podcast" class="btn-primary">Watch Episode</a>
                     <a href="/podcast#guide" class="btn-secondary" style="border-color: rgba(0,0,0,0.25); color: var(--black);">Get Free Template</a>
                 </div>
             </div>
@@ -2331,7 +2262,7 @@
                         <a href="https://www.youtube.com/@WillMulholland" target="_blank" rel="noopener" title="YouTube" aria-label="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.5 6.2a3.02 3.02 0 0 0-2.12-2.14C19.5 3.55 12 3.55 12 3.55s-7.5 0-9.38.51A3.02 3.02 0 0 0 .5 6.2 31.6 31.6 0 0 0 0 12a31.6 31.6 0 0 0 .5 5.8 3.02 3.02 0 0 0 2.12 2.14c1.88.51 9.38.51 9.38.51s7.5 0 9.38-.51a3.02 3.02 0 0 0 2.12-2.14A31.6 31.6 0 0 0 24 12a31.6 31.6 0 0 0-.5-5.8zM9.55 15.57V8.43L15.82 12l-6.27 3.57z"/></svg></a>
                     </div>
                 </div>
-                <div class="footer-cta-card" style="background: var(--cream); border-radius: 18px; padding: 40px 32px; display: flex; flex-direction: column; justify-content: center; min-height: 280px; transition: transform 0.5s var(--ease-smooth), box-shadow 0.5s var(--ease-smooth); box-shadow: var(--warm-shadow);">
+                <div class="footer-cta-card" style="background: var(--canvas); border-radius: 18px; padding: 40px 32px; display: flex; flex-direction: column; justify-content: center; min-height: 280px; transition: transform 0.5s var(--ease-smooth), box-shadow 0.5s var(--ease-smooth); box-shadow: var(--warm-shadow);">
                     <h3 style="font-family: 'Instrument Serif', Georgia, serif; font-size: 36px; font-weight: 400; margin-bottom: 14px; color: var(--ink); line-height: 1.05; letter-spacing: -0.02em;">Want it built with you?</h3>
                     <p style="font-size: 16px; color: var(--gray-mid); margin-bottom: 24px; line-height: 1.5;">Tell me what you're working on. I'll come back within 24 hours with the right next step.</p>
                     <a href="/work-with-me" style="display: inline-block; background: var(--ink); color: #fff; padding: 14px 28px; border-radius: 999px; font-weight: 600; text-decoration: none; text-align: center; align-self: flex-start; transition: background 0.4s var(--ease-smooth);">Build it with me</a>
@@ -2524,12 +2455,12 @@
         }
         .quick-dock.visible { opacity: 1; visibility: visible; pointer-events: auto; }
         .quick-dock a {
-            width: 46px; height: 46px; border-radius: 12px; background: var(--cream-soft);
+            width: 46px; height: 46px; border-radius: 12px; background: var(--canvas-soft);
             display: flex; align-items: center; justify-content: center; color: var(--ink);
             box-shadow: var(--warm-shadow); transition: transform 0.3s var(--ease-smooth), background 0.3s var(--ease-smooth), color 0.3s var(--ease-smooth);
         }
         .quick-dock a:hover { transform: translateX(4px); background: #fff; }
-        .quick-dock a.active { background: var(--ink); color: var(--cream-soft); }
+        .quick-dock a.active { background: var(--ink); color: var(--canvas-soft); }
         .quick-dock a.active:hover { background: var(--ink); }
         .quick-dock svg { width: 20px; height: 20px; }
         @media (max-width: 1100px) { .quick-dock { display: none; } }

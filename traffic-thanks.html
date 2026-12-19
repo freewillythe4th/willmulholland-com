@@ -17,15 +17,14 @@
     <meta name="robots" content="noindex">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
     <style>
         *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
         :root {
-            --ink: #1F1511; --cream: #FFFFFF; --cream-soft: #F4F4F2; --white: #FFFFFF;
-            --gray-mid: #5C4F47; --gray-light: #8B7E73; --accent: #2563EB; --accent-soft: #DBEAFE; --accent-deep: #1E3A8A;
-            --offset-shadow: 6px 6px 0 rgba(31,21,17,0.14); --ease-smooth: cubic-bezier(0.16, 1, 0.3, 1);
+            --ink: var(--ig-ink); --canvas: var(--ig-white); --canvas-soft: var(--ig-paper); --white: var(--ig-white);
+            --gray-mid: var(--ig-muted); --gray-light: var(--ig-muted); --accent: var(--ig-link); --accent-soft: var(--ig-butter); --accent-deep: var(--ig-link);
+            --offset-shadow: 6px 6px 0 rgba(14,34,82,0.14); --ease-smooth: cubic-bezier(0.16, 1, 0.3, 1);
         }
-        body { font-family: 'Inter', sans-serif; background: var(--cream); color: var(--ink); line-height: 1.55; letter-spacing: -0.01em; min-height: 100vh; padding: 48px 22px; }
+        body { font-family: 'Inter', sans-serif; background: var(--canvas); color: var(--ink); line-height: 1.55; letter-spacing: -0.01em; min-height: 100vh; padding: 48px 22px; }
         ::selection { background: var(--accent); color: var(--white); }
         h1 { font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; letter-spacing: -0.01em; }
 
@@ -37,7 +36,7 @@
         .sub em { font-style: italic; color: var(--ink); }
         .guide-btn { display: inline-block; background: var(--accent); color: var(--white); padding: 14px 24px; border-radius: 999px; font-size: 14px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; text-decoration: none; transition: border-radius 0.3s var(--ease-smooth); }
         .guide-btn:hover { border-radius: 12px; }
-        .divider { margin: 30px 0 24px; border-top: 1px solid rgba(31,21,17,0.1); }
+        .divider { margin: 30px 0 24px; border-top: 1px solid rgba(14,34,82,0.1); }
 
         .q { margin-bottom: 20px; }
         .q label { display: block; font-size: 14px; font-weight: 700; margin-bottom: 8px; }
@@ -57,8 +56,9 @@
         .err { color: #dc2626; font-size: 14px; margin-top: 10px; display: none; text-align: center; }
     </style>
     <script type="module" src="/js/analytics.js"></script>
+  <link rel="stylesheet" href="/css/ig-brand-tokens.css">
 </head>
-<body>
+<body data-page="traffic-thanks">
     <div class="card">
         <a href="/" class="brand"><img src="images/ig-logo/ig-logo-full.png" alt="Intelligent Growth"></a>
         <h1>&#127919; Here's your guide.</h1>

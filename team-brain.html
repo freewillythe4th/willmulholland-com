@@ -52,12 +52,12 @@
     .capture-form { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
     .capture-form input[type="email"] {
       flex: 1 1 220px; min-width: 0; padding: 14px 16px;
-      border: 1px solid var(--ink, #1F1511); border-radius: 999px;
-      font: inherit; font-size: 1rem; background: #fff; color: var(--ink, #1F1511);
+      border: 1px solid var(--ink, #0E2252); border-radius: 999px;
+      font: inherit; font-size: 1rem; background: #fff; color: var(--ink, #0E2252);
     }
-    .capture-form input[type="email"]:focus { outline: 2px solid var(--accent, #2563EB); outline-offset: 1px; }
+    .capture-form input[type="email"]:focus { outline: 2px solid var(--accent, #1E40AF); outline-offset: 1px; }
     .capture-form button { white-space: nowrap; }
-    .capture-note { margin-top: 10px; font-size: 0.85rem; color: var(--gray-light, #8B7E73); }
+    .capture-note { margin-top: 10px; font-size: 0.85rem; color: var(--gray-light, #5B6680); }
     .capture-msg { margin-top: 12px; font-size: 0.95rem; font-weight: 600; min-height: 1.2em; }
     .capture-msg[data-state="ok"] { color: #157347; }
     .capture-msg[data-state="err"] { color: #b02a37; }
@@ -65,8 +65,9 @@
   <script type="module" src="/js/analytics.js"></script>
   <script type="module" src="/js/mcp-nav.js"></script>
     <script src="/js/signup-security.js"></script>
+  <link rel="stylesheet" href="/css/ig-brand-tokens.css">
 </head>
-<body>
+<body data-page="team-brain">
   <a class="skip-link" href="#main">Skip to content</a>
 
   <nav class="site-nav" aria-label="Primary navigation">
@@ -89,7 +90,7 @@
     <header class="hero">
       <div class="container hero__copy">
         <p class="eyebrow">Team Memory MCP Server</p>
-        <h1>Give your whole team one brain that answers with receipts.</h1>
+        <h1>Give your whole team one brain that answers <em>with receipts.</em></h1>
         <p class="lead">Your best context lives in one person's head, a Slack thread, a doc no one opens. This turns the notes your team already keeps into one shared brain they can ask. Every answer comes back cited to the note and the date, and each person only sees what you let them. Connect once in Claude or ChatGPT. No code.</p>
         <div class="hero__actions">
           <a class="button button-primary" href="#pricing" data-ig-event="team_access_clicked" data-ig-placement="hero">Get early access</a>

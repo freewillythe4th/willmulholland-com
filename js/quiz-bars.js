@@ -11,7 +11,8 @@ export function renderBars(container, rows) {
     track.className = 'track';
     const fill = document.createElement('div');
     fill.style.width = `${pct}%`;
-    if (color) fill.style.backgroundColor = color;
+    if (color) fill.style.setProperty('--bar-color', color);
+    track.setAttribute('aria-hidden', 'true');
     track.append(fill);
     row.append(label, value, track);
     container.append(row);

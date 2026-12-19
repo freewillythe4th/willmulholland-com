@@ -15,7 +15,7 @@ function sectionBetween(start, end) {
 test('the general free entry point leads with the positioning diagnosis', () => {
   const hero = sectionBetween('<header class="hero">', '</header>');
   assert.match(hero, /href="\/mcp\/start\?job=positioning_diagnosis"[^>]*data-ig-job="positioning_diagnosis"[^>]*>Run the free positioning diagnosis<\/a>/);
-  assert.match(page, /Two free starts: positioning diagnosis and competitive gap\./);
+  assert.match(page, /Four tasks to start with\. Two are free\./);
 
   for (const placement of ['navigation', 'proof', 'pricing', 'setup', 'footer']) {
     assert.match(
@@ -26,8 +26,8 @@ test('the general free entry point leads with the positioning diagnosis', () => 
 });
 
 test('competitive gap remains a distinct free alternative', () => {
-  const hero = sectionBetween('<header class="hero">', '</header>');
-  assert.match(hero, /href="\/mcp\/start\?job=competitive-gap"[^>]*data-ig-job="competitive-gap"[^>]*>Find a competitive gap<\/a>/);
+  const catalogue = sectionBetween('id="catalogue"', '</section>');
+  assert.match(catalogue, /href="\/mcp\/start\?job=competitive-gap"[^>]*data-ig-job="competitive-gap"[^>]*>Run the free competitive gap<\/a>/);
 
   const freeCard = sectionBetween('<article class="price-card">', '<article class="price-card price-card--member">');
   assert.match(freeCard, /Free positioning diagnosis/);
@@ -38,10 +38,10 @@ test('competitive gap remains a distinct free alternative', () => {
 test('the free positioning card promises a diagnosis, not the member recommendation', () => {
   const positioningCard = sectionBetween('01 / Positioning', '02 / Messaging');
   assert.match(positioningCard, /Free positioning diagnosis/);
-  assert.match(positioningCard, /current market frame/i);
+  assert.match(positioningCard, /what buyers are likely to assume you are/i);
   assert.match(positioningCard, /biggest positioning risk/i);
   assert.match(positioningCard, /missing evidence/i);
-  assert.match(positioningCard, /next research action/i);
+  assert.match(positioningCard, /next research to run/i);
   assert.doesNotMatch(positioningCard, /differentiated value|recommended market frame|full positioning recommendation/i);
   assert.match(positioningCard, /href="\/mcp\/start\?job=positioning_diagnosis"/);
 });

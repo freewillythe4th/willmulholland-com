@@ -18,7 +18,6 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.0.0/css/all.min.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <script>
         document.addEventListener('DOMContentLoaded', function () {
             // Load user data from previous step
@@ -87,40 +86,40 @@
     
     <style>
         :root {
-            --primary: #1E3A8A;
-            --secondary: #0EA5E9;
-            --accent: #06B6D4;
-            --dark: #0F172A;
-            --light: #F8FAFC;
+            --primary: var(--ig-link);
+            --secondary: var(--ig-link);
+            --accent: var(--ig-link);
+            --dark: var(--ig-body);
+            --light: var(--ig-paper);
         }
         
         body {
-            font-family: 'Poppins', sans-serif;
-            color: #0F172A;
+            font-family: 'Inter', sans-serif;
+            color: #1C2438;
             scroll-behavior: smooth;
         }
         
         .hero-gradient {
-            background: linear-gradient(135deg, #1E3A8A 0%, #0EA5E9 100%);
+            background: var(--ig-ink);
         }
         
         .btn-primary {
-            background: linear-gradient(135deg, #0EA5E9 0%, #06B6D4 100%);
+            background: var(--ig-ink);
             transition: all 0.3s ease;
         }
         
         .btn-primary:hover {
             transform: translateY(-2px);
-            box-shadow: 0 10px 20px rgba(6, 182, 212, 0.2);
+            box-shadow: 0 10px 20px rgba(30,64,175, 0.2);
         }
         
         .btn-secondary {
-            border: 2px solid #0EA5E9;
+            border: 2px solid #1E40AF;
             transition: all 0.3s ease;
         }
         
         .btn-secondary:hover {
-            background-color: rgba(14, 165, 233, 0.1);
+            background-color: rgba(30,64,175, 0.1);
             transform: translateY(-2px);
         }
         
@@ -138,25 +137,25 @@
             align-items: center;
             cursor: pointer;
             padding: 16px;
-            border: 2px solid #e5e7eb;
+            border: 2px solid #DCE2EE;
             border-radius: 12px;
             transition: all 0.3s ease;
         }
         
         .checkbox-label:hover {
-            border-color: #0ea5e9;
-            background-color: rgba(14, 165, 233, 0.05);
+            border-color: #1E40AF;
+            background-color: rgba(30,64,175, 0.05);
         }
         
         .checkbox-container input[type="checkbox"]:checked + .checkbox-label {
-            border-color: #0ea5e9;
-            background-color: rgba(14, 165, 233, 0.1);
+            border-color: #1E40AF;
+            background-color: rgba(30,64,175, 0.1);
         }
         
         .custom-checkbox {
             width: 20px;
             height: 20px;
-            border: 2px solid #d1d5db;
+            border: 2px solid #D3DAE8;
             border-radius: 4px;
             margin-right: 12px;
             position: relative;
@@ -164,8 +163,8 @@
         }
         
         .checkbox-container input[type="checkbox"]:checked + .checkbox-label .custom-checkbox {
-            background-color: #0ea5e9;
-            border-color: #0ea5e9;
+            background-color: #1E40AF;
+            border-color: #1E40AF;
         }
         
         .custom-checkbox::after {
@@ -189,34 +188,35 @@
         .progress-bar {
             width: 100%;
             height: 6px;
-            background-color: #e5e7eb;
+            background-color: #DCE2EE;
             border-radius: 3px;
             overflow: hidden;
         }
         
         .progress-fill {
             height: 100%;
-            background: linear-gradient(135deg, #0EA5E9 0%, #06B6D4 100%);
+            background: var(--ig-ink);
             transition: width 0.3s ease;
             width: 75%;
         }
     </style>
     <script type="module" src="/js/analytics.js"></script>
+  <link rel="stylesheet" href="/css/ig-brand-tokens.css">
 </head>
-<body class="bg-gray-50">
+<body data-page="welcome-survey" class="bg-gray-50">
     <!-- Header/Navigation -->
     <header class="py-4 px-4 md:px-8 lg:px-16 fixed w-full z-50 bg-white shadow-sm">
         <div class="container mx-auto">
             <div class="flex justify-between items-center">
                 <div class="flex items-center">
                     <a href="index.html">
-                        <img src="./images/intelligent-marketer-logo.png" alt="Intelligent Marketer Logo" class="h-12">
+                        <img src="/images/ig-logo/ig-nav-lockup.png" alt="Intelligent Growth" class="h-12">
                     </a>
                 </div>
                 <nav class="hidden md:flex space-x-8">
-                    <a href="index.html#solutions" class="nav-link font-medium text-gray-800 hover:text-blue-500">Solutions</a>
-                    <a href="index.html#approach" class="nav-link font-medium text-gray-800 hover:text-blue-500">Our Approach</a>
-                    <a href="index.html#contact" class="nav-link font-medium text-gray-800 hover:text-blue-500">Contact</a>
+                    <a href="index.html#solutions" class="nav-link font-medium text-gray-800 ig-link">Solutions</a>
+                    <a href="index.html#approach" class="nav-link font-medium text-gray-800 ig-link">Our Approach</a>
+                    <a href="index.html#contact" class="nav-link font-medium text-gray-800 ig-link">Contact</a>
                 </nav>
                 <a href="index.html#contact" class="btn-primary hidden md:block px-6 py-2 rounded-full text-white font-bold shadow-lg">Get Started</a>
             </div>
@@ -248,7 +248,7 @@
                 <p class="text-xl text-gray-600 mb-6 max-w-2xl mx-auto">
                     Just a couple of quick questions so I can send you the most relevant content.
                 </p>
-                <a href="resource-delivery.html" id="skip-survey" class="text-blue-600 hover:underline font-medium">
+                <a href="resource-delivery.html" id="skip-survey" class="ig-link hover:underline font-medium">
                     Skip and go to download →
                 </a>
             </div>
@@ -328,7 +328,7 @@
                             What best describes your company stage?
                         </h3>
                         
-                        <select name="companyStage" required class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                        <select name="companyStage" required class="w-full px-4 py-3 rounded-lg border border-gray-300">
                             <option value="">Select your company stage</option>
                             <option value="Early Stage (Pre-Seed/Seed)">Early Stage (Pre-Seed/Seed)</option>
                             <option value="Growth Stage (Series A/B)">Growth Stage (Series A/B)</option>
@@ -343,7 +343,7 @@
                         <button type="submit" class="btn-primary flex-1 px-6 py-4 rounded-lg text-white font-bold text-lg shadow-lg">
                             Complete Survey & Get My Template
                         </button>
-                        <a href="resource-delivery.html" class="btn-secondary flex-1 px-6 py-4 rounded-lg text-blue-500 font-bold text-lg text-center">
+                        <a href="resource-delivery.html" class="btn-secondary flex-1 px-6 py-4 rounded-lg ig-link font-bold text-lg text-center">
                             Skip Survey
                         </a>
                     </div>
@@ -383,7 +383,7 @@
     <!-- Footer -->
     <footer class="py-12 px-4 md:px-8 lg:px-16 bg-gray-900 text-white">
         <div class="container mx-auto text-center">
-            <img src="./images/intelligent-marketer-logo.png" alt="Intelligent Marketer Logo" class="h-12 mx-auto mb-6">
+            <img src="/images/ig-logo/ig-nav-lockup.png" alt="Intelligent Growth" class="h-12 mx-auto mb-6">
             <p class="text-gray-300 mb-6">Clearer Messaging, Faster GTM with AI Automation for Startups.</p>
             <div class="flex justify-center space-x-6">
                 <a href="https://www.linkedin.com/in/willmulholland/" target="_blank" class="text-gray-300 hover:text-white text-xl">

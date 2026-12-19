@@ -21,27 +21,26 @@
     <meta name="twitter:card" content="summary_large_image">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
     <style>
         *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
         :root {
-            --black: #1F1511;
-            --ink: #1F1511;
-            --cream: #F2EDE3;
-            --cream-soft: #EBE5D8;
-            --white: #FFFFFF;
-            --gray-mid: #5C4F47;
-            --gray-light: #8B7E73;
-            --accent: #2563EB;
-            --accent-soft: #DBEAFE;
-            --accent-deep: #1E3A8A;
-            --warm-shadow: 0 12px 32px rgba(31,21,17,0.10), 0 2px 8px rgba(31,21,17,0.06);
+            --black: var(--ig-ink);
+            --ink: var(--ig-ink);
+            --canvas: var(--ig-paper);
+            --canvas-soft: var(--ig-butter);
+            --white: var(--ig-white);
+            --gray-mid: var(--ig-muted);
+            --gray-light: var(--ig-muted);
+            --accent: var(--ig-link);
+            --accent-soft: var(--ig-butter);
+            --accent-deep: var(--ig-link);
+            --warm-shadow: 0 12px 32px rgba(14,34,82,0.10), 0 2px 8px rgba(14,34,82,0.06);
             --ease-smooth: cubic-bezier(0.16, 1, 0.3, 1);
         }
         html { scroll-behavior: smooth; }
         body {
             font-family: 'Inter', sans-serif;
-            background: var(--cream);
+            background: var(--canvas);
             color: var(--ink);
             line-height: 1.65;
             letter-spacing: -0.01em;
@@ -52,9 +51,9 @@
         nav {
             position: sticky; top: 0; z-index: 100; padding: 20px 48px;
             display: flex; justify-content: space-between; align-items: center;
-            background: rgba(242,237,227,0.88); backdrop-filter: blur(10px);
+            background: rgba(238,241,247,0.88); backdrop-filter: blur(10px);
             -webkit-backdrop-filter: blur(10px);
-            border-bottom: 1px solid rgba(31,21,17,0.06);
+            border-bottom: 1px solid rgba(14,34,82,0.06);
         }
         .nav-logo img { height: 30px; width: auto; display: block; }
         .nav-back {
@@ -82,12 +81,12 @@
         .lead { font-size: clamp(18px, 2.4vw, 22px); color: var(--gray-mid); line-height: 1.5; margin-bottom: 28px; }
         .meta {
             font-family: monospace; font-size: 13px; text-transform: uppercase; letter-spacing: 0.08em;
-            color: var(--gray-light); padding-bottom: 32px; border-bottom: 1px solid rgba(31,21,17,0.1); margin-bottom: 40px;
+            color: var(--gray-light); padding-bottom: 32px; border-bottom: 1px solid rgba(14,34,82,0.1); margin-bottom: 40px;
         }
 
         .tldr {
-            background: var(--cream-soft);
-            border: 1px solid rgba(31,21,17,0.12);
+            background: var(--canvas-soft);
+            border: 1px solid rgba(14,34,82,0.12);
             border-radius: 16px;
             padding: 28px 32px;
             margin-bottom: 48px;
@@ -145,19 +144,19 @@
         article ul.body-list li::before { content: ''; position: absolute; left: 0; top: 12px; width: 6px; height: 6px; background: var(--accent); border-radius: 50%; }
 
         pre {
-            background: var(--ink); color: var(--cream); border-radius: 14px;
+            background: var(--ink); color: var(--canvas); border-radius: 14px;
             padding: 22px 24px; margin: 8px 0 22px; overflow-x: auto;
             font-family: 'SF Mono', ui-monospace, 'Menlo', monospace; font-size: 13.5px; line-height: 1.6; letter-spacing: 0;
         }
         pre code { background: none; padding: 0; color: inherit; font-size: inherit; white-space: pre; }
         code {
             font-family: ui-monospace, 'SF Mono', 'Menlo', monospace; font-size: 0.92em;
-            background: var(--cream-soft); padding: 2px 6px; border-radius: 6px; color: var(--accent-deep);
+            background: var(--canvas-soft); padding: 2px 6px; border-radius: 6px; color: var(--accent-deep);
         }
 
         table { width: 100%; border-collapse: collapse; margin: 14px 0 28px; font-size: 16px; }
-        th, td { text-align: left; padding: 14px 16px; border-bottom: 1px solid rgba(31,21,17,0.12); vertical-align: top; }
-        th { font-family: monospace; font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink); background: var(--cream-soft); }
+        th, td { text-align: left; padding: 14px 16px; border-bottom: 1px solid rgba(14,34,82,0.12); vertical-align: top; }
+        th { font-family: monospace; font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink); background: var(--canvas-soft); }
         td { color: var(--gray-mid); line-height: 1.55; }
         td strong { color: var(--ink); font-weight: 700; }
 
@@ -179,7 +178,7 @@
             margin-bottom: 12px;
             color: var(--white);
         }
-        .end-cta p { font-size: 16px; color: rgba(242,237,227,0.8); margin-bottom: 24px; }
+        .end-cta p { font-size: 16px; color: rgba(238,241,247,0.8); margin-bottom: 24px; }
         .end-cta .btns { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
         .end-cta a {
             padding: 14px 26px; border-radius: 999px; font-size: 13px; font-weight: 600;
@@ -188,12 +187,12 @@
         }
         .end-cta a.primary { background: var(--white); color: var(--ink); }
         .end-cta a.primary:hover { background: var(--accent); color: var(--white); border-radius: 12px; }
-        .end-cta a.ghost { border: 1px solid rgba(242,237,227,0.3); color: var(--white); }
-        .end-cta a.ghost:hover { border-radius: 12px; background: rgba(242,237,227,0.1); }
+        .end-cta a.ghost { border: 1px solid rgba(238,241,247,0.3); color: var(--white); }
+        .end-cta a.ghost:hover { border-radius: 12px; background: rgba(238,241,247,0.1); }
 
         footer {
             max-width: 720px; margin: 64px auto 0; padding: 32px 24px 48px;
-            border-top: 1px solid rgba(31,21,17,0.10); display: flex; justify-content: space-between;
+            border-top: 1px solid rgba(14,34,82,0.10); display: flex; justify-content: space-between;
             font-family: monospace; font-size: 12px; text-transform: uppercase; letter-spacing: 0.1em;
             color: var(--gray-light); flex-wrap: wrap; gap: 12px;
         }
@@ -208,8 +207,9 @@
         }
     </style>
     <script type="module" src="/js/analytics.js"></script>
+  <link rel="stylesheet" href="/css/ig-brand-tokens.css">
 </head>
-<body>
+<body data-page="article">
     <nav>
         <a href="/" class="nav-logo"><img src="/images/ig-logo/ig-logo-full.png" alt="Intelligent Growth" style="height:46px;width:auto;display:block;"></a>
         <a href="/blog" class="nav-back">&larr; Blog</a>

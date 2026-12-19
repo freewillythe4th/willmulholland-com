@@ -9,12 +9,15 @@ const workshopApi = readFileSync(new URL('../api/workshop-register.js', import.m
 // The launch post lives in the second-brain vault, outside this repo. It is the
 // public copy that has to agree with the page, so it is checked here when
 // present and skipped on a machine that does not have the vault.
-const postPath = `${process.env.HOME}/second-brain/3-Resources/LinkedIn-Pipeline/drafts/2026-08-13-brain-free-founding-cohort-launch.md`;
+const pipeline = `${process.env.HOME}/second-brain/3-Resources/LinkedIn-Pipeline`;
 let post = '';
-try {
-  post = readFileSync(postPath, 'utf8');
-} catch {
-  post = '';
+for (const folder of ['drafts', 'archive']) {
+  try {
+    post = readFileSync(`${pipeline}/${folder}/2026-08-13-brain-free-founding-cohort-launch.md`, 'utf8');
+    break;
+  } catch (error) {
+    if (error.code !== 'ENOENT') throw error;
+  }
 }
 
 // The hero is the whole argument: a visitor has to know inside five seconds that

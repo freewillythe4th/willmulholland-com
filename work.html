@@ -16,24 +16,23 @@
     <title>Case studies | Intelligent Growth</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
     <style>
         *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
 
         :root {
-            --ink: #1F1511;
-            --black: #1F1511;
-            --white: #FFFFFF;
-            --cream: #FFFFFF;
-            --cream-soft: #F4F4F2;
-            --gray-dark: #1F1511;
-            --gray-mid: #5C4F47;
-            --gray-light: #8B7E73;
-            --accent: #2563EB;
-            --accent-soft: #DBEAFE;
-            --accent-deep: #1E3A8A;
-            --warm-shadow: 0 12px 32px rgba(31,21,17,0.10), 0 2px 8px rgba(31,21,17,0.06);
-            --offset-shadow: 6px 6px 0 rgba(31,21,17,0.14);
+            --ink: var(--ig-ink);
+            --black: var(--ig-ink);
+            --white: var(--ig-white);
+            --canvas: var(--ig-white);
+            --canvas-soft: var(--ig-paper);
+            --gray-dark: var(--ig-ink);
+            --gray-mid: var(--ig-muted);
+            --gray-light: var(--ig-muted);
+            --accent: var(--ig-link);
+            --accent-soft: var(--ig-butter);
+            --accent-deep: var(--ig-link);
+            --warm-shadow: 0 12px 32px rgba(14,34,82,0.10), 0 2px 8px rgba(14,34,82,0.06);
+            --offset-shadow: 6px 6px 0 rgba(14,34,82,0.14);
             --ease-smooth: cubic-bezier(0.16, 1, 0.3, 1);
         }
 
@@ -41,7 +40,7 @@
 
         body {
             font-family: 'Inter', sans-serif;
-            background: var(--cream);
+            background: var(--canvas);
             color: var(--ink);
             overflow-x: hidden;
             line-height: 1.55;
@@ -56,7 +55,7 @@
             display: flex; justify-content: space-between; align-items: center;
             background: rgba(255,255,255,0.85);
             backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
-            border-bottom: 1px solid rgba(31,21,17,0.06);
+            border-bottom: 1px solid rgba(14,34,82,0.06);
         }
         .nav-logo { display: flex; align-items: center; text-decoration: none; }
         .nav-logo img { height: 30px; width: auto; display: block; }
@@ -75,12 +74,12 @@
 
         /* Hero */
         .work-hero { padding: 120px 48px 36px; max-width: 1400px; margin: 0 auto; position: relative; }
-        .work-hero::before { content: ''; position: absolute; width: 520px; height: 520px; border-radius: 999px; background: radial-gradient(circle, rgba(37,99,235,0.22) 0%, rgba(37,99,235,0.06) 45%, transparent 70%); top: -260px; left: -120px; filter: blur(2px); pointer-events: none; }
+        .work-hero::before { content: ''; position: absolute; width: 520px; height: 520px; border-radius: 999px; background: radial-gradient(circle, rgba(30,64,175,0.22) 0%, rgba(30,64,175,0.06) 45%, transparent 70%); top: -260px; left: -120px; filter: blur(2px); pointer-events: none; }
         .work-hero h1 { font-size: clamp(40px, 6vw, 78px); font-weight: 700; letter-spacing: -0.02em; line-height: 1.0; margin-bottom: 18px; }
         .work-hero h1 .accent { background: linear-gradient(135deg, var(--accent) 0%, var(--accent-deep) 70%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
         .work-hero p { font-size: clamp(18px, 2vw, 24px); color: var(--gray-mid); max-width: 700px; }
 
-        .work-stats { display: flex; gap: 40px; margin-top: 28px; padding-top: 28px; border-top: 1px solid rgba(31,21,17,0.12); flex-wrap: wrap; }
+        .work-stats { display: flex; gap: 40px; margin-top: 28px; padding-top: 28px; border-top: 1px solid rgba(14,34,82,0.12); flex-wrap: wrap; }
         .work-stat-number { font-size: 48px; font-weight: 900; letter-spacing: -0.05em; color: var(--accent); }
         .work-stat-label { font-family: monospace; font-size: 12px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--gray-light); margin-top: 4px; }
 
@@ -88,13 +87,13 @@
         .projects-section { padding: 44px 48px; max-width: 1400px; margin: 0 auto; }
 
         .company-pill { font-family: monospace; font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; padding: 4px 12px; border-radius: 999px; font-weight: 600; display: inline-block; margin-bottom: 12px; }
-        .company-pill.ebay { background: #FEF3C7; color: #92400E; }
+        .company-pill.ebay { background: #FFF8D6; color: #92400E; }
         .company-pill.ogilvy { background: #FEE2E2; color: #991B1B; }
-        .company-pill.ig { background: #E0E7FF; color: #3730A3; }
+        .company-pill.ig { background: #FFF8D6; color: #1E40AF; }
 
         /* Project cards */
         .project-card { border: 1px solid rgba(0,0,0,0.1); border-radius: 16px; margin-bottom: 24px; overflow: hidden; transition: border-color 0.5s var(--ease-smooth); cursor: pointer; }
-        .project-card:hover { border-color: rgba(37,99,235,0.3); }
+        .project-card:hover { border-color: rgba(30,64,175,0.3); }
 
         .project-header { padding: 32px; display: flex; justify-content: space-between; align-items: flex-start; }
         .project-header-content { flex: 1; }
@@ -128,7 +127,7 @@
         .metric-value { font-size: 28px; font-weight: 900; letter-spacing: -0.03em; color: var(--accent); }
         .metric-label { font-family: monospace; font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--gray-light); margin-top: 4px; }
 
-        .project-quote { border-left: 3px solid var(--accent); padding: 16px 24px; margin-top: 24px; background: rgba(37,99,235,0.04); border-radius: 0 12px 12px 0; }
+        .project-quote { border-left: 3px solid var(--accent); padding: 16px 24px; margin-top: 24px; background: rgba(30,64,175,0.04); border-radius: 0 12px 12px 0; }
         .project-quote p { font-style: italic; color: var(--gray-mid); font-size: 15px; line-height: 1.6; }
         .project-quote .quote-source { font-style: normal; font-family: monospace; font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--gray-light); margin-top: 8px; margin-bottom: 0; }
 
@@ -147,7 +146,7 @@
         .video-thumbnail img { width: 100%; height: auto; display: block; }
         .video-thumbnail .play-overlay { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; background: rgba(0,0,0,0.25); transition: background 0.3s var(--ease-smooth); }
         .video-thumbnail:hover .play-overlay { background: rgba(0,0,0,0.4); }
-        .video-thumbnail .play-btn { width: 72px; height: 72px; background: var(--accent); border-radius: 50%; display: flex; align-items: center; justify-content: center; transition: transform 0.3s var(--ease-smooth); box-shadow: 0 4px 24px rgba(37,99,235,0.4); }
+        .video-thumbnail .play-btn { width: 72px; height: 72px; background: var(--accent); border-radius: 50%; display: flex; align-items: center; justify-content: center; transition: transform 0.3s var(--ease-smooth); box-shadow: 0 4px 24px rgba(30,64,175,0.4); }
         .video-thumbnail:hover .play-btn { transform: scale(1.1); }
         .video-thumbnail .play-btn::after { content: ''; display: block; width: 0; height: 0; border-style: solid; border-width: 12px 0 12px 22px; border-color: transparent transparent transparent var(--white); margin-left: 4px; }
         .video-thumbnail-label { font-family: monospace; font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--gray-light); padding: 10px 16px; background: rgba(0,0,0,0.03); }
@@ -156,7 +155,7 @@
 
         /* How I Work */
         .how-section { padding: 80px 48px; max-width: 1400px; margin: 0 auto; }
-        .how-card { background: linear-gradient(135deg, var(--gray-dark) 0%, #1a1a2e 100%); color: var(--white); padding: 64px; border-radius: 24px; }
+        .how-card { background: linear-gradient(135deg, var(--gray-dark) 0%, #0E2252 100%); color: var(--white); padding: 64px; border-radius: 24px; }
         .how-card h2 { font-size: clamp(28px, 4vw, 48px); font-weight: 700; letter-spacing: -0.04em; margin-bottom: 24px; }
         .how-card p { font-size: 18px; line-height: 1.7; opacity: 0.8; margin-bottom: 16px; max-width: 800px; }
 
@@ -173,7 +172,7 @@
         .footer-cta p { font-size: 16px; color: var(--gray-light); margin-top: 16px; }
         .footer-cta .btn-primary { margin-top: 32px; }
         .footer-social { display: flex; gap: 22px; align-items: center; }
-        .footer-social a { width: 26px; height: 26px; display: flex; align-items: center; justify-content: center; color: var(--cream); opacity: 0.72; text-decoration: none; transition: opacity 0.3s var(--ease-smooth), transform 0.3s var(--ease-smooth); }
+        .footer-social a { width: 26px; height: 26px; display: flex; align-items: center; justify-content: center; color: var(--canvas); opacity: 0.72; text-decoration: none; transition: opacity 0.3s var(--ease-smooth), transform 0.3s var(--ease-smooth); }
         .footer-social a svg { width: 24px; height: 24px; fill: currentColor; display: block; }
         .footer-social a:hover { opacity: 1; transform: translateY(-3px); }
         .footer-bottom { max-width: 1400px; margin: 120px auto 0; padding-top: 24px; border-top: 1px solid rgba(255,255,255,0.1); display: flex; justify-content: space-between; font-family: monospace; font-size: 12px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--gray-light); }
@@ -215,8 +214,8 @@
             margin-bottom: 40px;
             transition: box-shadow 0.4s var(--ease-smooth), border-color 0.4s var(--ease-smooth);
         }
-        .project-card:hover { box-shadow: 9px 9px 0 rgba(31,21,17,0.16); }
-        .project-card.active { box-shadow: 12px 12px 0 rgba(31,21,17,0.20); }
+        .project-card:hover { box-shadow: 9px 9px 0 rgba(14,34,82,0.16); }
+        .project-card.active { box-shadow: 12px 12px 0 rgba(14,34,82,0.20); }
         .card-logo { height: 26px; width: auto; max-width: 130px; object-fit: contain; display: block; margin-bottom: 16px; filter: grayscale(100%); opacity: 0.82; transition: filter 0.4s var(--ease-smooth), opacity 0.4s var(--ease-smooth); }
         .project-card:hover .card-logo { filter: grayscale(0%); opacity: 1; }
         .how-card { background: var(--ink); }
@@ -225,8 +224,9 @@
     </style>
 <style>.project-card{scroll-margin-top:90px;}</style>
     <script type="module" src="/js/analytics.js"></script>
+  <link rel="stylesheet" href="/css/ig-brand-tokens.css">
 </head>
-<body>
+<body data-page="work">
     <nav>
         <a href="/" class="nav-logo"><img src="/images/ig-logo/ig-logo-full.png" alt="Intelligent Growth" style="height:46px;width:auto;display:block;"></a>
         <div class="nav-links">
@@ -245,7 +245,7 @@
     <!-- Hero -->
     <section class="work-hero">
         <div class="section-tag"><span>Portfolio</span></div>
-        <h1>Case studies</h1>
+        <h1>Case <em>studies</em></h1>
         <p>GTM strategy, product launches, campaign development, and sales enablement across B2B and B2C.</p>
         <div class="work-stats">
             <div><div class="work-stat-number">$1B</div><div class="work-stat-label">eBay Ads Milestone</div></div>
@@ -1043,7 +1043,7 @@
                         <a href="https://www.youtube.com/@WillMulholland" target="_blank" rel="noopener" title="YouTube" aria-label="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.5 6.2a3.02 3.02 0 0 0-2.12-2.14C19.5 3.55 12 3.55 12 3.55s-7.5 0-9.38.51A3.02 3.02 0 0 0 .5 6.2 31.6 31.6 0 0 0 0 12a31.6 31.6 0 0 0 .5 5.8 3.02 3.02 0 0 0 2.12 2.14c1.88.51 9.38.51 9.38.51s7.5 0 9.38-.51a3.02 3.02 0 0 0 2.12-2.14A31.6 31.6 0 0 0 24 12a31.6 31.6 0 0 0-.5-5.8zM9.55 15.57V8.43L15.82 12l-6.27 3.57z"/></svg></a>
                     </div>
                 </div>
-                <div class="footer-cta-card" style="background: var(--cream); border-radius: 18px; padding: 40px 32px; display: flex; flex-direction: column; justify-content: center; min-height: 280px; box-shadow: var(--warm-shadow);">
+                <div class="footer-cta-card" style="background: var(--canvas); border-radius: 18px; padding: 40px 32px; display: flex; flex-direction: column; justify-content: center; min-height: 280px; box-shadow: var(--warm-shadow);">
                     <h3 style="font-family: 'Instrument Serif', Georgia, serif; font-size: 36px; font-weight: 400; margin-bottom: 14px; color: var(--ink); line-height: 1.05; letter-spacing: -0.02em;">Want it built with you?</h3>
                     <p style="font-size: 16px; color: var(--gray-mid); margin-bottom: 24px; line-height: 1.5;">Tell me what you're working on. I'll come back within 24 hours with the right next step.</p>
                     <a href="/work-with-me" style="display: inline-block; background: var(--ink); color: #fff; padding: 14px 28px; border-radius: 999px; font-weight: 600; text-decoration: none; text-align: center; align-self: flex-start;">Build it with me</a>
@@ -1078,8 +1078,8 @@
             <div id="gate-request">
                 <div style="font-size: 28px; margin-bottom: 16px;">🔒</div>
                 <h2 style="font-size: 22px; font-weight: 700; letter-spacing: -0.03em; margin-bottom: 8px;">Work samples are private</h2>
-                <p style="color: #525252; font-size: 15px; line-height: 1.6; margin-bottom: 24px;">
-                    Enter the password Will gave you. If you don't have one, email <a href="mailto:will@intelligentgrowth.app" style="color:#2563EB;">will@intelligentgrowth.app</a>.
+                <p style="color: #5B6680; font-size: 15px; line-height: 1.6; margin-bottom: 24px;">
+                    Enter the password Will gave you. If you don't have one, email <a href="mailto:will@intelligentgrowth.app" style="color:#1E40AF;">will@intelligentgrowth.app</a>.
                 </p>
                 <form id="password-form" style="display: flex; gap: 8px; margin-top: 16px;">
                     <input
@@ -1088,7 +1088,7 @@
                         placeholder="Enter password"
                         style="
                             flex: 1;
-                            border: 1.5px solid #e5e7eb;
+                            border: 1.5px solid #DCE2EE;
                             border-radius: 8px;
                             padding: 11px 14px;
                             font-size: 14px;
@@ -1096,13 +1096,13 @@
                             font-family: inherit;
                             transition: border-color 0.2s;
                         "
-                        onfocus="this.style.borderColor='#2563EB'"
-                        onblur="this.style.borderColor='#e5e7eb'"
+                        onfocus="this.style.borderColor='#1E40AF'"
+                        onblur="this.style.borderColor='#DCE2EE'"
                     />
                     <button
                         type="submit"
                         style="
-                            background: #f3f4f6;
+                            background: #EEF1F7;
                             color: #000;
                             border: none;
                             border-radius: 8px;
@@ -1114,8 +1114,8 @@
                             white-space: nowrap;
                             transition: background 0.2s;
                         "
-                        onmouseover="this.style.background='#e5e7eb'"
-                        onmouseout="this.style.background='#f3f4f6'"
+                        onmouseover="this.style.background='#DCE2EE'"
+                        onmouseout="this.style.background='#EEF1F7'"
                     >Unlock</button>
                 </form>
                 <p id="gate-error" style="color: #ef4444; font-size: 13px; margin-top: 8px; display: none;">Incorrect password.</p>

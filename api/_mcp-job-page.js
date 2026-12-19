@@ -66,8 +66,9 @@ function renderPositioningPage() {
   <link rel="stylesheet" href="/css/mcp-funnel.css">
   <script type="module" src="/js/analytics.js"></script>
   <script type="module" src="/js/mcp-nav.js"></script>
+  <link rel="stylesheet" href="/css/ig-brand-tokens.css">
 </head>
-<body>
+<body data-page="mcp-job">
   <a class="skip-link" href="#main">Skip to content</a>
   <nav class="site-nav" aria-label="Primary navigation">
     <a class="site-nav__brand" href="/" aria-label="Intelligent Growth home"><img src="/images/ig-logo/ig-logo-full.png" alt="Intelligent Growth"></a>
@@ -128,8 +129,9 @@ export function renderJobPage(slug) {
   <link rel="stylesheet" href="/css/mcp-funnel.css">
   <script type="module" src="/js/analytics.js"></script>
   <script type="module" src="/js/mcp-nav.js"></script>
+  <link rel="stylesheet" href="/css/ig-brand-tokens.css">
 </head>
-<body>
+<body data-page="mcp-job">
   <a class="skip-link" href="#main">Skip to content</a>
   <nav class="site-nav" aria-label="Primary navigation">
     <a class="site-nav__brand" href="/" aria-label="Intelligent Growth home"><img src="/images/ig-logo/ig-logo-full.png" alt="Intelligent Growth"></a>

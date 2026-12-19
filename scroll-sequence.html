@@ -18,27 +18,26 @@
     <meta name="robots" content="noindex,nofollow">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
     <style>
         *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
 
         :root {
-            --ink: #1F1511;
-            --cream: #FFFFFF;
-            --cream-soft: #F4F4F2;
-            --white: #FFFFFF;
-            --gray-mid: #5C4F47;
-            --gray-light: #8B7E73;
-            --accent: #2563EB;
-            --accent-soft: #DBEAFE;
-            --accent-deep: #1E3A8A;
-            --warm-shadow: 0 12px 32px rgba(31,21,17,0.10), 0 2px 8px rgba(31,21,17,0.06);
+            --ink: var(--ig-ink);
+            --canvas: var(--ig-white);
+            --canvas-soft: var(--ig-paper);
+            --white: var(--ig-white);
+            --gray-mid: var(--ig-muted);
+            --gray-light: var(--ig-muted);
+            --accent: var(--ig-link);
+            --accent-soft: var(--ig-butter);
+            --accent-deep: var(--ig-link);
+            --warm-shadow: 0 12px 32px rgba(14,34,82,0.10), 0 2px 8px rgba(14,34,82,0.06);
             --ease-smooth: cubic-bezier(0.16, 1, 0.3, 1);
         }
 
         html { scroll-behavior: smooth; }
         body {
-            font-family: 'Inter', sans-serif; background: var(--cream); color: var(--ink);
+            font-family: 'Inter', sans-serif; background: var(--canvas); color: var(--ink);
             overflow-x: hidden; line-height: 1.5; letter-spacing: -0.02em;
         }
         ::selection { background: var(--accent); color: var(--white); }
@@ -85,11 +84,11 @@
             font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; font-size: clamp(28px, 4vw, 40px);
             letter-spacing: -0.01em; margin-bottom: 18px; max-width: 760px; margin-left: auto; margin-right: auto;
         }
-        .howto { background: var(--cream-soft); border: 1px solid rgba(31,21,17,0.08); border-radius: 20px; padding: 32px; box-shadow: var(--warm-shadow); }
+        .howto { background: var(--canvas-soft); border: 1px solid rgba(14,34,82,0.08); border-radius: 20px; padding: 32px; box-shadow: var(--warm-shadow); }
         .howto h3 { font-size: 14px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--gray-mid); margin-bottom: 16px; }
         .howto ol { margin: 0 0 8px 20px; }
         .howto li { font-size: 16px; color: var(--ink); line-height: 1.7; margin-bottom: 10px; }
-        .howto code { font-family: monospace; font-size: 14px; background: rgba(31,21,17,0.07); padding: 2px 6px; border-radius: 6px; }
+        .howto code { font-family: monospace; font-size: 14px; background: rgba(14,34,82,0.07); padding: 2px 6px; border-radius: 6px; }
         .howto .note { font-size: 14px; color: var(--gray-mid); margin-top: 14px; line-height: 1.6; }
         .back { display: inline-block; margin-top: 28px; font-size: 14px; font-weight: 600; color: var(--accent); text-decoration: none; }
         .back:hover { text-decoration: underline; }
@@ -97,8 +96,9 @@
         @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
     </style>
     <script type="module" src="/js/analytics.js"></script>
+  <link rel="stylesheet" href="/css/ig-brand-tokens.css">
 </head>
-<body>
+<body data-page="scroll-sequence">
     <!-- Intro -->
     <header class="intro">
         <span class="tag">Component &middot; Scroll sequence</span>
@@ -178,7 +178,7 @@
                 ctx.lineWidth = Math.max(6, r * 0.06);
                 ctx.strokeStyle = 'rgba(255,255,255,0.25)';
                 ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.stroke();
-                ctx.strokeStyle = '#DBEAFE';
+                ctx.strokeStyle = '#FFF8D6';
                 ctx.beginPath(); ctx.arc(cx, cy, r, -Math.PI / 2, -Math.PI / 2 + t * Math.PI * 2); ctx.stroke();
                 // frame number
                 ctx.fillStyle = '#FFFFFF';

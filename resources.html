@@ -19,19 +19,18 @@
     <link rel="canonical" href="https://intelligentgrowth.app/resources">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
     <style>
         *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
         :root {
-            --ink: #1F1511; --cream: #FFFFFF; --cream-soft: #F4F4F2; --white: #FFFFFF;
-            --gray-mid: #5C4F47; --gray-light: #8B7E73; --accent: #2563EB; --accent-soft: #DBEAFE; --accent-deep: #1E3A8A;
-            --offset-shadow: 6px 6px 0 rgba(31,21,17,0.14); --ease-smooth: cubic-bezier(0.16, 1, 0.3, 1);
+            --ink: var(--ig-ink); --canvas: var(--ig-white); --canvas-soft: var(--ig-paper); --white: var(--ig-white);
+            --gray-mid: var(--ig-muted); --gray-light: var(--ig-muted); --accent: var(--ig-link); --accent-soft: var(--ig-butter); --accent-deep: var(--ig-link);
+            --offset-shadow: 6px 6px 0 rgba(14,34,82,0.14); --ease-smooth: cubic-bezier(0.16, 1, 0.3, 1);
         }
-        body { font-family: 'Inter', sans-serif; background: var(--cream); color: var(--ink); line-height: 1.55; letter-spacing: -0.01em;
+        body { font-family: 'Inter', sans-serif; background: var(--canvas); color: var(--ink); line-height: 1.55; letter-spacing: -0.01em;
             min-height: 100vh; display: flex; flex-direction: column; }
         ::selection { background: var(--accent); color: var(--white); }
 
-        nav { padding: 18px 48px; display: flex; align-items: center; border-bottom: 1px solid rgba(31,21,17,0.06); }
+        nav { padding: 18px 48px; display: flex; align-items: center; border-bottom: 1px solid rgba(14,34,82,0.06); }
         nav .nav-logo img { height: 46px; width: auto; display: block; }
         @media (max-width: 600px) { nav { padding: 14px 20px; } nav .nav-logo img { height: 38px; } }
 
@@ -46,7 +45,7 @@
         /* The signup script adds the security check and its message inside the form; keep them on their own line. */
         form > div, form > p { flex-basis: 100%; display: flex; justify-content: center; text-align: center; }
         input[type="email"] { flex: 1; min-width: 0; padding: 16px 20px; font-family: inherit; font-size: 16px; color: var(--ink);
-            background: var(--white); border: 1px solid rgba(31,21,17,0.18); border-radius: 999px; outline: none;
+            background: var(--white); border: 1px solid rgba(14,34,82,0.18); border-radius: 999px; outline: none;
             transition: border-color 0.3s var(--ease-smooth); }
         input[type="email"]::placeholder { color: var(--gray-light); }
         input[type="email"]:focus { border-color: var(--accent); }
@@ -63,15 +62,17 @@
     </style>
     <script type="module" src="/js/analytics.js"></script>
     <script src="/js/signup-security.js"></script>
+  <link rel="stylesheet" href="/css/ig-brand-tokens.css">
 </head>
-<body>
+<body data-page="resources">
     <nav>
         <a href="/" class="nav-logo" aria-label="Intelligent Growth home"><img src="/images/ig-logo/ig-logo-full.png" alt="Intelligent Growth"></a>
     </nav>
 
     <main>
         <div class="wrap">
-            <h1>Everything I just showed you.</h1>
+            <img class="resource-network" src="/images/quiz-network.svg" alt="" width="144" height="128">
+            <h1>Everything I just <em>showed you.</em></h1>
             <p class="sub">Put your email in and I'll send the lot: the starter folder, the setup prompt, and the connectors I ran the demo on.</p>
 
             <form data-signup-action="subscribe" id="everythingForm" novalidate>
