@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>What kind of AI marketer are you? | Intelligent Growth</title>
+  <meta name="description" content="Answer 12 questions about how you use AI in marketing. Get your archetype, blind spot and one thing to try this week.">
+  <link rel="canonical" href="https://intelligentgrowth.app/quiz">
+  <link rel="icon" href="/images/favicon/favicon-32.png">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Inter:wght@400;500;600;700&amp;display=swap">
+  <link rel="stylesheet" href="/css/quiz.css">
+  <script type="module" src="/js/quiz.js"></script>
+</head>
+<body>
+  <nav>
+    <a href="/"><img src="/images/ig-logo/ig-logo-full.png" alt="Intelligent Growth"></a>
+    <a href="/">← Back to home</a>
+  </nav>
+  <main>
+    <section id="intro" class="hero">
+      <div>
+        <p class="kicker">The Intelligent Growth Archetype Quiz</p>
+        <h1 tabindex="-1">What kind of <em>AI marketer</em> are you?</h1>
+        <p class="lead" id="subtitle"></p>
+        <div class="pills" id="facts"></div>
+        <button class="primary" id="start">Find my archetype <span aria-hidden="true">→</span></button>
+        <p class="small" id="proof"></p>
+        <noscript>Turn on JavaScript to take the quiz.</noscript>
+      </div>
+      <img class="network" src="/images/quiz-network.svg" alt="">
+    </section>
+
+    <section id="question" class="narrow" hidden>
+      <div class="between">
+        <p id="counter" class="kicker" role="status"></p>
+        <button class="link" id="back">← Back</button>
+      </div>
+      <div class="track"><div id="progress"></div></div>
+      <h1 tabindex="-1" id="prompt"></h1>
+      <div id="options"></div>
+      <p class="small keys">Choose one answer or press 1 to 4. Use ← to go back.</p>
+    </section>
+
+    <section id="gate" class="narrow" hidden>
+      <div class="between">
+        <p class="kicker">12 of 12 answered</p>
+        <button class="link" id="edit">← Back to questions</button>
+      </div>
+      <h1 tabindex="-1">Your report card is ready.</h1>
+      <form data-signup-action="quiz_submit" method="post" id="details" class="panel">
+        <input type="text" name="honeypot" hidden tabindex="-1" aria-hidden="true" autocomplete="off">
+        <div class="pair">
+          <label>First name<input name="firstName" autocomplete="given-name" required maxlength="60"></label>
+          <label id="emailLabel">Email<input name="email" type="email" autocomplete="email" required maxlength="254"></label>
+        </div>
+        <div id="extras">
+          <label>What do you do? <span class="muted">(optional)</span>
+            <input name="quizRole" autocomplete="organization-title" maxlength="200" placeholder="Senior PMM, Head of Growth, Founder">
+          </label>
+          <fieldset>
+            <legend>Which fits you best? <span class="muted">(optional)</span></legend>
+            <div class="pills" id="roles"></div>
+          </fieldset>
+        </div>
+        <label class="consent">
+          <input type="checkbox" name="newsletterOptIn" checked>
+          <span>Email me the full breakdown and a link back to my card, and sign me up for Intelligent Growth, Will’s email on using AI in marketing. Unsubscribe any time.</span>
+        </label>
+        <p class="small"><span id="delivery">New here? Confirm your email first. Untick for results only.</span> <a href="/privacy" target="_blank" rel="noopener">Privacy</a></p>
+        <div data-signup-widget></div>
+        <p id="error" role="alert"></p>
+        <button class="primary" id="submit">Show my report card →</button>
+      </form>
+    </section>
+
+    <section id="results" hidden>
+      <div class="result-grid">
+        <div>
+          <p class="kicker" id="owner"></p>
+          <h1 tabindex="-1" id="winner"></h1>
+          <p class="tagline" id="tagline"></p>
+          <p id="summary"></p>
+        </div>
+        <div class="panel mix">
+          <h2>Your mix</h2>
+          <div id="bars"></div>
+        </div>
+      </div>
+      <p id="notice" class="small"></p>
+      <div class="actions">
+        <button class="primary" id="download">Download report card <span aria-hidden="true">↓</span></button>
+        <button id="copyLink">Copy card link</button>
+        <button id="copyCaption">Copy LinkedIn caption</button>
+        <a href="/quiz">Retake quiz</a>
+      </div>
+      <p class="small" id="feedback" role="status">1080 × 1350 PNG. Anyone with the link can see your first name and result.</p>
+      <div class="insights">
+        <article><h2>Superpower</h2><p id="superpower"></p></article>
+        <article><h2>Blind spot</h2><p id="blindSpot"></p></article>
+        <article><h2>Next move with a <a href="/brain">Marketing Brain</a></h2><p id="nextMove"></p></article>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

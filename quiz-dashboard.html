@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="referrer" content="no-referrer">
+  <title>Quiz dashboard | Intelligent Growth</title>
+  <link rel="icon" href="/images/favicon/favicon-32.png">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Inter:wght@400;500;600;700&amp;display=swap">
+  <link rel="stylesheet" href="/css/quiz.css">
+  <script type="module" src="/js/quiz-dashboard.js"></script>
+</head>
+<body>
+  <nav>
+    <a href="/"><img src="/images/ig-logo/ig-logo-full.png" alt="Intelligent Growth"></a>
+    <a href="/quiz">View quiz →</a>
+  </nav>
+  <main class="dashboard">
+    <p class="kicker">Private · Intelligent Growth</p>
+    <div class="between">
+      <h1>Quiz dashboard</h1>
+      <div id="tools" hidden>
+        <button id="refresh" class="primary">Refresh</button>
+        <button id="lock">Lock</button>
+      </div>
+    </div>
+    <p role="status" id="status"></p>
+    <form class="panel narrow" id="unlock" method="post">
+      <label>Dashboard token<input type="password" id="token" autocomplete="off" required></label>
+      <button class="primary">Unlock dashboard</button>
+    </form>
+    <div id="report" hidden>
+      <div class="metrics">
+        <div class="panel">Today<strong id="today"></strong></div>
+        <div class="panel">Last 7 days<strong id="last7Days"></strong></div>
+        <div class="panel">Total<strong id="total"></strong></div>
+      </div>
+      <div class="pair">
+        <section class="panel"><h2>Top archetype split</h2><div id="topArchetypeSplit"></div></section>
+        <section class="panel"><h2>Average mix</h2><div id="averageMix"></div><p id="mixNote" class="small"></p></section>
+      </div>
+      <h2>What they do</h2>
+      <p class="small" id="roleNote"></p>
+      <div class="pair">
+        <section class="panel"><h3>Job area</h3><div id="jobAreas"></div></section>
+        <section class="panel"><h3>Seniority</h3><div id="seniority"></div></section>
+      </div>
+      <h2>Latest takers</h2>
+      <p class="small">Up to 50 people, newest first. Mix: Architect / Strategist / Craftsman / Explorer.</p>
+      <div class="table-wrap" tabindex="0">
+        <table>
+          <thead><tr><th>First name</th><th>Archetype</th><th>Mix (%)</th><th>Role</th><th>Taken (Sydney)</th></tr></thead>
+          <tbody id="latest"></tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

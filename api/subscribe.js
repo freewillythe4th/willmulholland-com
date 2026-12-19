@@ -1,19 +1,5 @@
-import { verifiedSignup } from './_signup-security.js';
+import { validEmail, verifiedSignup } from './_signup-security.js';
 import { safeAttribution } from './_attribution.js';
-
-// Bounded syntax checks preserve the previous Unicode/quoted local-part
-// acceptance. Syntax does not prove ownership or distinguish bots from people.
-function validEmail(email) {
-  if (!email || email.length > 254 || /[\u0000-\u001F\u007F]/.test(email)) return false;
-  const parts = email.split('@');
-  if (parts.length !== 2) return false;
-  const [local, domain] = parts;
-  if (!local || local.length > 64 || /[\s<>]/.test(local)) return false;
-  if (local.startsWith('.') || local.endsWith('.') || local.includes('..')) return false;
-  const labels = domain.split('.');
-  return labels.length > 1 && labels.every(label =>
-    label.length <= 63 && /^[\p{L}\p{N}](?:[\p{L}\p{N}-]*[\p{L}\p{N}])?$/u.test(label));
-}
 
 export default async function handler(req, res) {
   res.setHeader('Access-Control-Allow-Origin', '*');

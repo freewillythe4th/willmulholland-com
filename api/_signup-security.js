@@ -5,13 +5,25 @@ const HOSTNAMES = new Set([
   'intelligentgrowth.app', 'www.intelligentgrowth.app',
   'willmulholland.com', 'www.willmulholland.com',
 ]);
-const ACTIONS = new Set(['subscribe', 'workshop_register', 'community_apply']);
+const ACTIONS = new Set(['subscribe', 'workshop_register', 'community_apply', 'quiz_submit']);
 // Only documented Siteverify codes may enter logs. Never log provider strings
 // outside this fixed vocabulary, or a full response, email, token or hostname.
 const SITEVERIFY_ERROR_CODES = new Set([
   'missing-input-secret', 'invalid-input-secret', 'missing-input-response',
   'invalid-input-response', 'bad-request', 'timeout-or-duplicate', 'internal-error',
 ]);
+
+export function validEmail(email) {
+  if (!email || email.length > 254 || /[\u0000-\u001F\u007F]/.test(email)) return false;
+  const parts = email.split('@');
+  if (parts.length !== 2) return false;
+  const [local, domain] = parts;
+  if (!local || local.length > 64 || /[\s<>]/.test(local)) return false;
+  if (local.startsWith('.') || local.endsWith('.') || local.includes('..')) return false;
+  const labels = domain.split('.');
+  return labels.length > 1 && labels.every(label =>
+    label.length <= 63 && /^[\p{L}\p{N}](?:[\p{L}\p{N}-]*[\p{L}\p{N}])?$/u.test(label));
+}
 
 export function signupConfiguration() {
   const siteKey = process.env.TURNSTILE_SITE_KEY?.trim();
@@ -51,6 +63,13 @@ export async function verifiedSignup(req, res, action) {
     return null;
   }
   const fields = ['email', 'firstName', 'lastName', 'fullName', 'linkedin', 'website', 'segment', 'whoWhat', 'goal', 'session', 'job', 'aiUse', 'spend', 'city', 'jobTitle', 'company', 'type', 'source'];
+  if (action === 'quiz_submit') {
+    fields.push('igRole', 'quizRole');
+    if (!Array.isArray(body.answers) || body.answers.length !== 12 || typeof body.newsletterOptIn !== 'boolean') {
+      res.status(400).json({ error: 'Invalid quiz details' });
+      return null;
+    }
+  }
   if (fields.some(key => body[key] !== undefined && typeof body[key] !== 'string') ||
       typeof body.email !== 'string' || body.email.length > 320 ||
       !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(body.email.trim()) ||

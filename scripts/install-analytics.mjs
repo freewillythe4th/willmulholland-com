@@ -35,7 +35,10 @@ function installAnalytics(html) {
 
 const rootFiles = (await htmlFilesIn(root)).filter((file) => path.dirname(file) === root);
 const blogFiles = await htmlFilesIn(path.join(root, 'blog'), true);
-const publicFiles = [...rootFiles, ...blogFiles].sort();
+// Do not install third-party trackers on the private worksheet, named quiz
+// cards or subscriber dashboard.
+const privatePages = new Set(['first-ten.html', 'quiz.html', 'quiz-dashboard.html']);
+const publicFiles = [...rootFiles, ...blogFiles].filter(file => !privatePages.has(path.relative(root, file))).sort();
 const problems = [];
 let changed = 0;
 

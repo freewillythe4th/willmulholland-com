@@ -2,7 +2,7 @@
 // https://developers.cloudflare.com/turnstile/get-started/client-side-rendering/
 (function () {
   'use strict';
-  var actions = { '/api/subscribe': 'subscribe', '/api/workshop-register': 'workshop_register', '/api/community-apply': 'community_apply' };
+  var actions = { '/api/subscribe': 'subscribe', '/api/workshop-register': 'workshop_register', '/api/community-apply': 'community_apply', '/api/quiz-submit': 'quiz_submit' };
   var states = new Map();
   var bootPromise;
 
@@ -68,8 +68,9 @@
       status.style.width = '100%';
       status.style.fontSize = '14px';
       status.textContent = 'Loading security check...';
-      form.appendChild(container);
-      form.appendChild(status);
+      var mount = form.querySelector?.('[data-signup-widget]') || form;
+      mount.appendChild(container);
+      mount.appendChild(status);
       states.set(form, { widget: undefined, token: '', error: '', finish: null, busy: false, message: status, container: container });
     });
     bootPromise = (async function () {
@@ -127,7 +128,7 @@
         // Tokens come only from this form's widget, never a caller override.
         payload.turnstileToken = token;
         var response = await timedFetch(url, Object.assign({}, options, { body: JSON.stringify(payload) }), 30000);
-        if (!response.ok) {
+        if (!response.ok && actions[url] !== 'quiz_submit') {
           if (response.status === 403) {
             throw new Error("Security check didn't go through. Tap Send it over again.");
           }
